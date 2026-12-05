@@ -18,7 +18,7 @@
 python outputs/R1-FFN-Sparse-2/weights.py sidecar
 python outputs/R1-FFN-Sparse-2/weights.py reference
 .\outputs\R1-FFN-Sparse-2\build.ps1
-.\outputs\R1-FFN-Sparse-2\build.ps1 -Part Driver -Interleaved
+.\outputs\R1-FFN-Sparse-2\build.ps1 -Interleaved
 python outputs/R1-FFN-Sparse-2/run.py all
 python outputs/R1-FFN-Sparse-2/run.py interleaved
 python outputs/R1-FFN-Sparse-2/profile_layer0.py
