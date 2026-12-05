@@ -1,0 +1,15 @@
+arm,landmark,offset,instruction
+D,first_q3_dot_site,0xd00,"IDP.4A.S8.S8 R29, R29, R20, RZ"
+D,last_q3_dot_site,0x2390,"IDP.4A.S8.S8 R27, R27, c[0x2][0x0], R26"
+D,residual_index,0x25c0,"LDG.E.U8 R13, [R12.64]"
+D,residual_coefficient,0x2640,"LDG.E.U16 R8, [R8.64]"
+D,activation_load,0x2670,"LDG.E R11, [R10.64]"
+D,activation_first_use,0x26e0,"FMUL.FTZ R12, R12, R11"
+D,block_barrier,0x2850,BAR.SYNC.DEFER_BLOCKING 0x0
+E,residual_index,0x160,"LDG.E.U8 R10, [R4.64]"
+E,residual_coefficient,0x1a0,"LDG.E.U16 R2, [R2.64]"
+E,activation_load,0x560,"LDG.E R8, [R10.64]"
+E,first_q3_dot_site,0xeb0,"IDP.4A.S8.S8 R69, R69, R22, RZ"
+E,last_q3_dot_site,0x2510,"IDP.4A.S8.S8 R29, R29, c[0x2][0x0], R22"
+E,activation_first_use,0x26b0,"FMUL.FTZ R8, R9, R8"
+E,block_barrier,0x28a0,BAR.SYNC.DEFER_BLOCKING 0x0

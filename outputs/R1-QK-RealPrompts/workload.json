@@ -1,0 +1,77 @@
+{
+  "questions": {
+    "block": "block(32, 4, 1)是什么意思",
+    "nsight": "那接下来怎么用 Nsight Compute 单独抓耗时最高的那个 mul_mat_vec_q，看它是受显存带宽限制还是算力限制？给我一步步操作和 PowerShell 命令。"
+  },
+  "schedule": [
+    {
+      "round": 1,
+      "seed": 42,
+      "modes": "AB",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 2,
+      "seed": 137,
+      "modes": "BA",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    },
+    {
+      "round": 3,
+      "seed": 271,
+      "modes": "AB",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    },
+    {
+      "round": 4,
+      "seed": 509,
+      "modes": "BA",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 5,
+      "seed": 1009,
+      "modes": "AB",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 6,
+      "seed": 2026,
+      "modes": "BA",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    }
+  ],
+  "maxOutputTokens": 2048,
+  "temperature": 0.6,
+  "topP": 0.95,
+  "topK": 40,
+  "nCtx": 4096,
+  "modelDigest": "e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d",
+  "templateDigest": "c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3",
+  "stop": [
+    "<｜begin▁of▁sentence｜>",
+    "<｜end▁of▁sentence｜>",
+    "<｜User｜>",
+    "<｜Assistant｜>"
+  ],
+  "qkDllDigest": "a6b521e3e15859ee556a3ae078577a0bb0d022e1f81cd450e7506205d17307d8",
+  "serverDigest": "2534850e8b7768d2642c2439d73eeed82c9072ad014493f79d15d0c472d3ae61"
+}

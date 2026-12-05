@@ -1,0 +1,505 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "hardware": "NVIDIA GeForce RTX 4070, 621.14",
+  "prefix_tokens": 64,
+  "teacher_forced_decode_steps": 16,
+  "decode_batch": 1,
+  "kv": "F16",
+  "arms": {
+    "B": "standalone residual kernel",
+    "D": "four-warp fused residual at the end of the Q3 dots",
+    "E": "four-warp fused, early slot/FP16 coefficient and dependent FP32 activation loads; same reduction"
+  },
+  "tpot": "Per-round median of 16 decode-and-synchronize wall times; median over the rounds",
+  "tok_s": "Per-round 16 divided by the sum of decode times in seconds; median over the rounds",
+  "ffn": "36 layers from FFN RMSNorm through down, sum of on-stream GPU kernel durations; B includes its separate residual kernel",
+  "input_sha256": "46c4643f498e5e3c6f579edd30621c2659804749fe61ac4785c34b94dce2df81",
+  "sidecar_sha256": "813c47d3919ea498a30ef82024cf88d9e384c380ef2ef9ce12d9d75630457f02",
+  "measured_dll_sha256": "1541507d7277ca67f6f4fcb0be5aea5161246b454d4ff2a73f46b639b37cf2f0",
+  "machine_code": {
+    "linked_fatbin": {
+      "bytes": 1739320,
+      "sha256": "c93e8a9c34bb6645259423f2d34d6a0687404f67af92a186f659bc1e955e00bf",
+      "dll_offset": 22258848
+    },
+    "control_sass_matches_previous": {
+      "B": true,
+      "D": true
+    },
+    "resources": {
+      "B": {
+        "REG": 94,
+        "STACK": 0,
+        "SHARED": 1536,
+        "LOCAL": 0
+      },
+      "D": {
+        "REG": 92,
+        "STACK": 0,
+        "SHARED": 1552,
+        "LOCAL": 0
+      },
+      "E": {
+        "REG": 96,
+        "STACK": 0,
+        "SHARED": 1552,
+        "LOCAL": 0
+      }
+    },
+    "schedules": {
+      "D": {
+        "activation_register": "R11",
+        "static_dot_sites_between_gather_and_use": 0,
+        "static_instructions_between_gather_and_use": 6,
+        "offsets": {
+          "residual_index": "0x25c0",
+          "residual_coefficient": "0x2640",
+          "activation_load": "0x2670",
+          "first_q3_dot_site": "0xd00",
+          "last_q3_dot_site": "0x2390",
+          "activation_first_use": "0x26e0",
+          "block_barrier": "0x2850"
+        }
+      },
+      "E": {
+        "activation_register": "R8",
+        "static_dot_sites_between_gather_and_use": 64,
+        "static_instructions_between_gather_and_use": 532,
+        "offsets": {
+          "residual_index": "0x160",
+          "residual_coefficient": "0x1a0",
+          "activation_load": "0x560",
+          "first_q3_dot_site": "0xeb0",
+          "last_q3_dot_site": "0x2510",
+          "activation_first_use": "0x26b0",
+          "block_barrier": "0x28a0"
+        }
+      }
+    }
+  },
+  "speed": {
+    "arms": {
+      "B": {
+        "tpot_ms": 10.69165,
+        "tok_s": 92.36752554940355
+      },
+      "D": {
+        "tpot_ms": 10.720475,
+        "tok_s": 92.11215168396984
+      },
+      "E": {
+        "tpot_ms": 10.61815,
+        "tok_s": 92.9304548973191
+      }
+    },
+    "paired": {
+      "D_vs_B": {
+        "tpot_ms": {
+          "delta": 0.035599999999998744,
+          "percent": 0.33327634927931005,
+          "delta_range": [
+            -0.011649999999999494,
+            0.10365000000000002
+          ],
+          "new_lower": 1,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": -0.17590141860461728,
+          "percent": -0.19108018091227308,
+          "delta_range": [
+            -0.9714194854809932,
+            0.07203542465001078
+          ],
+          "new_lower": 5,
+          "rounds": 6
+        }
+      },
+      "E_vs_B": {
+        "tpot_ms": {
+          "delta": -0.08087499999999981,
+          "percent": -0.7564435084112475,
+          "delta_range": [
+            -0.10945000000000071,
+            -0.03444999999999965
+          ],
+          "new_lower": 6,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": 0.5692480652523955,
+          "percent": 0.6165473508824793,
+          "delta_range": [
+            0.300526660525847,
+            1.2248345213707097
+          ],
+          "new_lower": 0,
+          "rounds": 6
+        }
+      },
+      "E_vs_D": {
+        "tpot_ms": {
+          "delta": -0.11514999999999986,
+          "percent": -1.0743283625154365,
+          "delta_range": [
+            -0.14459999999999873,
+            -0.09304999999999808
+          ],
+          "new_lower": 6,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": 1.0258505175081893,
+          "percent": 1.1126188116998281,
+          "delta_range": [
+            0.4520586536811493,
+            1.3903005107107589
+          ],
+          "new_lower": 0,
+          "rounds": 6
+        }
+      }
+    }
+  },
+  "interleaved": {
+    "arms": {
+      "B": {
+        "tpot_ms": 10.6927,
+        "tok_s": 92.4350318041809
+      },
+      "D": {
+        "tpot_ms": 10.738800000000001,
+        "tok_s": 92.06402735755695
+      },
+      "E": {
+        "tpot_ms": 10.6203,
+        "tok_s": 93.14344882186025
+      }
+    },
+    "paired": {
+      "D_vs_B": {
+        "tpot_ms": {
+          "delta": 0.04284999999999961,
+          "percent": 0.4007408243189903,
+          "delta_range": [
+            0.04064999999999941,
+            0.053000000000000824
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": -0.36633700767993815,
+          "percent": -0.39691016161512715,
+          "delta_range": [
+            -0.7256274745899987,
+            -0.1889302771142951
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        }
+      },
+      "E_vs_B": {
+        "tpot_ms": {
+          "delta": -0.07502499999999923,
+          "percent": -0.7018321385928006,
+          "delta_range": [
+            -0.08979999999999855,
+            -0.06285000000000096
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": 0.689240521903983,
+          "percent": 0.7450739770056725,
+          "delta_range": [
+            0.4498412405895209,
+            0.9162415679542733
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        }
+      },
+      "E_vs_D": {
+        "tpot_ms": {
+          "delta": -0.12110000000000021,
+          "percent": -1.1274135150593168,
+          "delta_range": [
+            -0.13095000000000034,
+            -0.10600000000000165
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": 1.0741424238112813,
+          "percent": 1.1664693602041698,
+          "delta_range": [
+            0.893852516944861,
+            1.3223652861040165
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        }
+      }
+    }
+  },
+  "trace": {
+    "arms": {
+      "B": {
+        "up_gate_ms": 3.6250405,
+        "ffn_ms": 6.4966764999999995,
+        "first_layer0_main_us": 94.146,
+        "first_layer0_total_us": 101.634
+      },
+      "D": {
+        "up_gate_ms": 3.7071265,
+        "ffn_ms": 6.546999,
+        "first_layer0_main_us": 103.011,
+        "first_layer0_total_us": 103.011
+      },
+      "E": {
+        "up_gate_ms": 3.5683854999999998,
+        "ffn_ms": 6.412022,
+        "first_layer0_main_us": 99.875,
+        "first_layer0_total_us": 99.875
+      }
+    },
+    "paired": {
+      "D_vs_B": {
+        "up_gate_ms": {
+          "delta": 0.08501400000000015,
+          "percent": 2.3470833664056556,
+          "delta_range": [
+            0.07811700000000021,
+            0.0861029999999996
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": 0.05494749999999904,
+          "percent": 0.8463811477773975,
+          "delta_range": [
+            0.04806750000000015,
+            0.05522399999999994
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": 8.864999999999995,
+          "percent": 9.403441033582949,
+          "delta_range": [
+            8.225000000000009,
+            8.864999999999995
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": 1.3449999999999989,
+          "percent": 1.3212959506454292,
+          "delta_range": [
+            0.8329999999999984,
+            1.3769999999999953
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      },
+      "E_vs_B": {
+        "up_gate_ms": {
+          "delta": -0.05665500000000012,
+          "percent": -1.5628790905922285,
+          "delta_range": [
+            -0.05740450000000008,
+            -0.04977199999999993
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": -0.08465449999999919,
+          "percent": -1.3030431790777786,
+          "delta_range": [
+            -0.08657300000000046,
+            -0.07591550000000069
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": 5.760000000000005,
+          "percent": 6.122318828256201,
+          "delta_range": [
+            5.600999999999999,
+            6.176000000000002
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": -1.632000000000005,
+          "percent": -1.6082937501231909,
+          "delta_range": [
+            -1.918999999999997,
+            -1.3119999999999976
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        }
+      },
+      "E_vs_D": {
+        "up_gate_ms": {
+          "delta": -0.13478600000000007,
+          "percent": -3.6393807176713477,
+          "delta_range": [
+            -0.14350749999999968,
+            -0.13477200000000034
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": -0.13272199999999934,
+          "percent": -2.0279173639182746,
+          "delta_range": [
+            -0.1417970000000004,
+            -0.13086299999999973
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": -2.688999999999993,
+          "percent": -2.6104008309792093,
+          "delta_range": [
+            -3.263999999999996,
+            -2.4650000000000034
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": -2.688999999999993,
+          "percent": -2.6104008309792093,
+          "delta_range": [
+            -3.263999999999996,
+            -2.4650000000000034
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        }
+      }
+    }
+  },
+  "precision": {
+    "arms": {
+      "B": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      },
+      "D": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      },
+      "E": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      }
+    },
+    "pairwise": {
+      "D_vs_B": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      },
+      "E_vs_B": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      },
+      "E_vs_D": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "operator_values": 7077888,
+    "logit_values": 2582912,
+    "reproduces_previous": {
+      "B": {
+        "operator": true,
+        "logits": true
+      },
+      "D": {
+        "operator": true,
+        "logits": true
+      },
+      "R": {
+        "operator": true,
+        "logits": true
+      }
+    }
+  },
+  "prelaunch_gpu_utilization_pct": {
+    "speed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "interleaved": [
+      0,
+      0
+    ],
+    "trace": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

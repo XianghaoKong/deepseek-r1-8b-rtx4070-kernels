@@ -1,0 +1,30 @@
+ggml
+_Z12rms_norm_f32IfLi1024ELi1ELb1ELb1ELb0ELb0EfEvPKT_PS0_iiixxxfPKfxxx5uint3S6_S6_S6_PKT6_xxxS6_S6_S6_S6_f
+/*0430*/                   LDG.E.128 R4, [R6.64]
+/*0440*/                   FMUL.FTZ R9, R5, R5
+/*0450*/                   FFMA.FTZ R9, R4, R4, R9
+/*0460*/                   FFMA.FTZ R8, R6, R6, R9
+/*0470*/                   FFMA.FTZ R8, R7, R7, R8
+/*0480*/                   FADD.FTZ R8, RZ, R8
+
+FlashInfer stock
+_ZN10flashinfer4norm13RMSNormKernelILj4EfEEvPT0_S3_S3_jjjff
+/*0780*/                   FFMA.FTZ R21, R21, R21, R20
+/*0790*/                   FFMA.FTZ R22, R22, R22, R21
+/*07a0*/                   FFMA.FTZ R27, R23, R23, R22
+/*0890*/              @!P1 LDG.E.128.CONSTANT R8, [R2.64]
+/*08e0*/                   FFMA.FTZ R8, R8, R8, R27
+/*08f0*/                   FFMA.FTZ R9, R9, R9, R8
+/*0900*/                   FFMA.FTZ R10, R10, R10, R9
+/*0910*/                   FFMA.FTZ R27, R11, R11, R10
+
+FlashInfer locally order-aligned
+_ZN10flashinfer4norm20R1MatchedLocalKernelILj4EfEEvPT0_S3_S3_jjjff
+/*07d0*/                   FFMA.FTZ R26, R27, R27, R26
+/*07e0*/                   FADD.FTZ R28, R23, R26
+/*08d0*/              @!P1 LDG.E.128.CONSTANT R12, [R10.64]
+/*0920*/                   FMUL.FTZ R13, R13, R13
+/*0930*/                   FFMA.FTZ R13, R12, R12, R13
+/*0940*/                   FFMA.FTZ R14, R14, R14, R13
+/*0950*/                   FFMA.FTZ R15, R15, R15, R14
+/*0960*/                   FADD.FTZ R28, R15, R28

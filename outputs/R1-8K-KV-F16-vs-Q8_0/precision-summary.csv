@@ -1,0 +1,2 @@
+steps,vocab,decode_logits,top1_matches,mismatching_steps,mean_top5_overlap,mae,rmse,relative_l2,p99_abs,max_abs,max_abs_step,max_abs_token,mean_kl,mean_target_nll_f16,mean_target_nll_q8,mean_target_nll_delta
+64,151936,9723904,62,1|38,4.84375,0.15998690594229437,0.3057724395528455,0.05022708334156226,1.3773009777069092,7.038323402404785,14,96136,0.036356089627033,1.7940486929472752,1.7755592670887141,-0.01848942585856106

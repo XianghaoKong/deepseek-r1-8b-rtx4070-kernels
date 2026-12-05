@@ -1,0 +1,75 @@
+{
+  "unit": "MiB",
+  "summary": [
+    {
+      "format": "f16",
+      "capacity_tokens": 9216,
+      "k_mib": 648,
+      "v_mib": 648,
+      "allocated_kv_mib": 1296,
+      "logical_kv_at_8192_mib": 1152,
+      "logical_kv_at_8256_mib": 1161,
+      "logged_model_mib": 4643.78,
+      "logged_compute_mib": 337.77,
+      "logged_rotation_mib": 0,
+      "process_empty_mib": 0,
+      "process_weights_mib": 4780,
+      "process_context_mib": 6414,
+      "process_prefill_mib": 6458,
+      "process_decode_mib": 6458,
+      "process_decode_min_mib": 6458,
+      "process_decode_max_mib": 6458,
+      "proc_nonlocal_decode_mib": 122,
+      "whole_card_empty_mib": 315.98046875,
+      "whole_card_decode_mib": 6774.84375
+    },
+    {
+      "format": "q8_0",
+      "capacity_tokens": 9216,
+      "k_mib": 344.25,
+      "v_mib": 344.25,
+      "allocated_kv_mib": 688.5,
+      "logical_kv_at_8192_mib": 612,
+      "logical_kv_at_8256_mib": 616.78125,
+      "logged_model_mib": 4643.78,
+      "logged_compute_mib": 337.77,
+      "logged_rotation_mib": 2.81,
+      "process_empty_mib": 0,
+      "process_weights_mib": 4780,
+      "process_context_mib": 5812,
+      "process_prefill_mib": 5858,
+      "process_decode_mib": 5858,
+      "process_decode_min_mib": 5858,
+      "process_decode_max_mib": 5858,
+      "proc_nonlocal_decode_mib": 122,
+      "whole_card_empty_mib": 315.98046875,
+      "whole_card_decode_mib": 6170.78125
+    }
+  ],
+  "paired": [
+    {
+      "round": 1,
+      "kv_saved_mib": 607.5,
+      "process_decode_saved_mib": 600,
+      "process_decode_saved_pct": 9.290802105915144
+    },
+    {
+      "round": 2,
+      "kv_saved_mib": 607.5,
+      "process_decode_saved_mib": 600,
+      "process_decode_saved_pct": 9.290802105915144
+    },
+    {
+      "round": 3,
+      "kv_saved_mib": 607.5,
+      "process_decode_saved_mib": 600,
+      "process_decode_saved_pct": 9.290802105915144
+    },
+    {
+      "round": 4,
+      "kv_saved_mib": 607.5,
+      "process_decode_saved_mib": 600,
+      "process_decode_saved_pct": 9.290802105915144
+    }
+  ]
+}

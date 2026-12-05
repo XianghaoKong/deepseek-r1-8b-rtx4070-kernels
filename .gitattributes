@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.tokens -text !eol whitespace=cr-at-eol
+*.csv text eol=lf
+*.json text eol=lf
+*.patch -text !eol whitespace=-blank-at-eol
+*.py text eol=lf
+*.ps1 text eol=lf
+*.cjs text eol=lf
+*.cu text eol=lf
+*.cuh text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf

@@ -1,0 +1,126 @@
+{
+  "gpu": "GeForce RTX 4070",
+  "model": "DeepSeek-R1-0528-Qwen3-8B Q4_K_M",
+  "audit": {
+    "decodeTokens": 16,
+    "layers": 36,
+    "pairsPerVariant": 576,
+    "inputBytesCompared": 9437184,
+    "independentlyQuantizedBytesCompared": 2654208,
+    "baselinePairsWithDifferentData": 0,
+    "pairsReusedInB": 576,
+    "qFloatsBitwiseCompared": 2359296,
+    "kFloatsBitwiseCompared": 589824,
+    "projectionMismatchCount": 0
+  },
+  "quality": {
+    "A": {
+      "positions": 97,
+      "vocab": 151936,
+      "floatDifferences": 0,
+      "nonfinite": 0,
+      "top1Mismatches": 0,
+      "maxAbs": 0,
+      "relL2": 0
+    },
+    "P": {
+      "positions": 97,
+      "vocab": 151936,
+      "floatDifferences": 0,
+      "nonfinite": 0,
+      "top1Mismatches": 0,
+      "maxAbs": 0,
+      "relL2": 0
+    },
+    "B": {
+      "positions": 97,
+      "vocab": 151936,
+      "floatDifferences": 0,
+      "nonfinite": 0,
+      "top1Mismatches": 0,
+      "maxAbs": 0,
+      "relL2": 0
+    }
+  },
+  "decode": {
+    "A": {
+      "ms": {
+        "median": 11.36655,
+        "min": 11.3633,
+        "max": 11.37485
+      },
+      "tokensPerSecond": 87.97744258372153
+    },
+    "P": {
+      "ms": {
+        "median": 11.369275,
+        "min": 11.3642,
+        "max": 11.3891
+      },
+      "tokensPerSecond": 87.95635605612495
+    },
+    "B": {
+      "ms": {
+        "median": 11.337025,
+        "min": 11.335049999999999,
+        "max": 11.344149999999999
+      },
+      "tokensPerSecond": 88.20656212718944
+    }
+  },
+  "paired": {
+    "AtoB": {
+      "savedUs": {
+        "median": 29.650000000000176,
+        "min": 19.150000000001555,
+        "max": 36.64999999999985
+      },
+      "latencyReductionPercent": {
+        "median": 0.2608580035346697,
+        "min": 0.1685249883396689,
+        "max": 0.32228705091958965
+      },
+      "fasterRounds": 12,
+      "rounds": 12
+    },
+    "AtoP": {
+      "savedUs": {
+        "median": -3.3749999999992397,
+        "min": -20.649999999999835,
+        "max": 4.400000000000404
+      },
+      "latencyReductionPercent": {
+        "median": -0.029692371539025153,
+        "min": -0.18164305600147923,
+        "max": 0.038703094488334866
+      },
+      "fasterRounds": 3,
+      "rounds": 12
+    },
+    "PtoB": {
+      "savedUs": {
+        "median": 32.125000000000625,
+        "min": 23.200000000000998,
+        "max": 54.05000000000015
+      },
+      "latencyReductionPercent": {
+        "median": 0.2825811433652403,
+        "min": 0.2040933023088165,
+        "max": 0.47457656882458066
+      },
+      "fasterRounds": 12,
+      "rounds": 12
+    }
+  },
+  "trace": {
+    "positions": 8,
+    "A": {
+      "all": 654,
+      "quantize": 181
+    },
+    "B": {
+      "all": 618,
+      "quantize": 145
+    }
+  }
+}

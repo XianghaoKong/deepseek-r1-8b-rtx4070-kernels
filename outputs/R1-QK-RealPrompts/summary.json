@@ -1,0 +1,935 @@
+{
+  "schedule": [
+    {
+      "round": 1,
+      "seed": 42,
+      "modes": "AB",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 2,
+      "seed": 137,
+      "modes": "BA",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    },
+    {
+      "round": 3,
+      "seed": 271,
+      "modes": "AB",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    },
+    {
+      "round": 4,
+      "seed": 509,
+      "modes": "BA",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 5,
+      "seed": 1009,
+      "modes": "AB",
+      "questions": [
+        "block",
+        "nsight"
+      ]
+    },
+    {
+      "round": 6,
+      "seed": 2026,
+      "modes": "BA",
+      "questions": [
+        "nsight",
+        "block"
+      ]
+    }
+  ],
+  "questions": {
+    "block": {
+      "prompt": "block(32, 4, 1)是什么意思",
+      "inputTokens": 15,
+      "identical": 6,
+      "modes": {
+        "A": {
+          "ttftMs": {
+            "n": 6,
+            "median": 15.96485000000439,
+            "min": 15.699399999983143,
+            "max": 16.253500000049826
+          },
+          "firstBodyMs": {
+            "n": 6,
+            "median": 4897.72845000001,
+            "min": 4128.489399999962,
+            "max": 5654.8257
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.793494346601985,
+            "min": 11.748216176470605,
+            "max": 11.856178970268305
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 13098.010050000012,
+            "min": 10413.171799999953,
+            "max": 16377.987800000003
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 1108.5,
+            "min": 885,
+            "max": 1380
+          },
+          "firstBodyToken": {
+            "n": 6,
+            "median": 420.5,
+            "min": 355,
+            "max": 486
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 84.79252580440063,
+            "min": 84.34420587844501,
+            "max": 85.11930534635597
+          },
+          "natural": 6,
+          "capped": 0,
+          "bodySeen": 6
+        },
+        "B": {
+          "ttftMs": {
+            "n": 6,
+            "median": 16.10544999999547,
+            "min": 15.710599999991246,
+            "max": 16.486799999998766
+          },
+          "firstBodyMs": {
+            "n": 6,
+            "median": 4885.644099999998,
+            "min": 4123.743599999987,
+            "max": 5642.413800000002
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.763725106722893,
+            "min": 11.722151809954743,
+            "max": 11.830586584481516
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 13068.09765000001,
+            "min": 10390.21669999999,
+            "max": 16342.695999999996
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 1108.5,
+            "min": 885,
+            "max": 1380
+          },
+          "firstBodyToken": {
+            "n": 6,
+            "median": 420.5,
+            "min": 355,
+            "max": 486
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 85.00712982233472,
+            "min": 84.52666255042043,
+            "max": 85.3085692978976
+          },
+          "natural": 6,
+          "capped": 0,
+          "bodySeen": 6
+        }
+      },
+      "paired": {
+        "count": 6,
+        "ttftMs": {
+          "savedMs": {
+            "n": 6,
+            "median": -0.08100000002013985,
+            "min": -0.47129999999015126,
+            "max": 0.054699999978765845
+          },
+          "percent": {
+            "n": 6,
+            "median": -0.5135699446503605,
+            "min": -2.942774187442776,
+            "max": 0.3469645359039819
+          },
+          "bFaster": 1
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 11.488200000021607,
+            "min": 4.745799999975134,
+            "max": 12.528700000009849
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22852866475052136,
+            "min": 0.11495245694406186,
+            "max": 0.25719355378150954
+          },
+          "bFaster": 6
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 0.02618494217134426,
+            "min": 0.021206414762714232,
+            "max": 0.03323296193135583
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22240812157600098,
+            "min": 0.17951326984034788,
+            "max": 0.28190812384476516
+          },
+          "bFaster": 6
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 30.500099999997474,
+            "min": 22.95509999996284,
+            "max": 35.686699999962
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22119600936034156,
+            "min": 0.17917357307516424,
+            "max": 0.28046516253776854
+          },
+          "bFaster": 6
+        }
+      },
+      "identicalPairs": {
+        "count": 6,
+        "ttftMs": {
+          "savedMs": {
+            "n": 6,
+            "median": -0.08100000002013985,
+            "min": -0.47129999999015126,
+            "max": 0.054699999978765845
+          },
+          "percent": {
+            "n": 6,
+            "median": -0.5135699446503605,
+            "min": -2.942774187442776,
+            "max": 0.3469645359039819
+          },
+          "bFaster": 1
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 11.488200000021607,
+            "min": 4.745799999975134,
+            "max": 12.528700000009849
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22852866475052136,
+            "min": 0.11495245694406186,
+            "max": 0.25719355378150954
+          },
+          "bFaster": 6
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 0.02618494217134426,
+            "min": 0.021206414762714232,
+            "max": 0.03323296193135583
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22240812157600098,
+            "min": 0.17951326984034788,
+            "max": 0.28190812384476516
+          },
+          "bFaster": 6
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 30.500099999997474,
+            "min": 22.95509999996284,
+            "max": 35.686699999962
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22119600936034156,
+            "min": 0.17917357307516424,
+            "max": 0.28046516253776854
+          },
+          "bFaster": 6
+        }
+      },
+      "naturalPairs": {
+        "count": 6,
+        "ttftMs": {
+          "savedMs": {
+            "n": 6,
+            "median": -0.08100000002013985,
+            "min": -0.47129999999015126,
+            "max": 0.054699999978765845
+          },
+          "percent": {
+            "n": 6,
+            "median": -0.5135699446503605,
+            "min": -2.942774187442776,
+            "max": 0.3469645359039819
+          },
+          "bFaster": 1
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 11.488200000021607,
+            "min": 4.745799999975134,
+            "max": 12.528700000009849
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22852866475052136,
+            "min": 0.11495245694406186,
+            "max": 0.25719355378150954
+          },
+          "bFaster": 6
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 0.02618494217134426,
+            "min": 0.021206414762714232,
+            "max": 0.03323296193135583
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22240812157600098,
+            "min": 0.17951326984034788,
+            "max": 0.28190812384476516
+          },
+          "bFaster": 6
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 30.500099999997474,
+            "min": 22.95509999996284,
+            "max": 35.686699999962
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.22119600936034156,
+            "min": 0.17917357307516424,
+            "max": 0.28046516253776854
+          },
+          "bFaster": 6
+        }
+      },
+      "naturalMedians": {
+        "A": {
+          "ttftMs": {
+            "n": 6,
+            "median": 15.96485000000439,
+            "min": 15.699399999983143,
+            "max": 16.253500000049826
+          },
+          "firstBodyMs": {
+            "n": 6,
+            "median": 4897.72845000001,
+            "min": 4128.489399999962,
+            "max": 5654.8257
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.793494346601985,
+            "min": 11.748216176470605,
+            "max": 11.856178970268305
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 13098.010050000012,
+            "min": 10413.171799999953,
+            "max": 16377.987800000003
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 1108.5,
+            "min": 885,
+            "max": 1380
+          },
+          "firstBodyToken": {
+            "n": 6,
+            "median": 420.5,
+            "min": 355,
+            "max": 486
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 84.79252580440063,
+            "min": 84.34420587844501,
+            "max": 85.11930534635597
+          },
+          "natural": 6,
+          "capped": 0,
+          "bodySeen": 6
+        },
+        "B": {
+          "ttftMs": {
+            "n": 6,
+            "median": 16.10544999999547,
+            "min": 15.710599999991246,
+            "max": 16.486799999998766
+          },
+          "firstBodyMs": {
+            "n": 6,
+            "median": 4885.644099999998,
+            "min": 4123.743599999987,
+            "max": 5642.413800000002
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.763725106722893,
+            "min": 11.722151809954743,
+            "max": 11.830586584481516
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 13068.09765000001,
+            "min": 10390.21669999999,
+            "max": 16342.695999999996
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 1108.5,
+            "min": 885,
+            "max": 1380
+          },
+          "firstBodyToken": {
+            "n": 6,
+            "median": 420.5,
+            "min": 355,
+            "max": 486
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 85.00712982233472,
+            "min": 84.52666255042043,
+            "max": 85.3085692978976
+          },
+          "natural": 6,
+          "capped": 0,
+          "bodySeen": 6
+        }
+      },
+      "capMedians": null,
+      "reasons": [
+        {
+          "seed": 42,
+          "tokensA": 1179,
+          "tokensB": 1179,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        },
+        {
+          "seed": 137,
+          "tokensA": 969,
+          "tokensB": 969,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        },
+        {
+          "seed": 271,
+          "tokensA": 1380,
+          "tokensB": 1380,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        },
+        {
+          "seed": 509,
+          "tokensA": 1078,
+          "tokensB": 1078,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        },
+        {
+          "seed": 1009,
+          "tokensA": 885,
+          "tokensB": 885,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        },
+        {
+          "seed": 2026,
+          "tokensA": 1139,
+          "tokensB": 1139,
+          "stopA": "stop",
+          "stopB": "stop",
+          "identical": true
+        }
+      ]
+    },
+    "nsight": {
+      "prompt": "那接下来怎么用 Nsight Compute 单独抓耗时最高的那个 mul_mat_vec_q，看它是受显存带宽限制还是算力限制？给我一步步操作和 PowerShell 命令。",
+      "inputTokens": 46,
+      "identical": 6,
+      "modes": {
+        "A": {
+          "ttftMs": {
+            "n": 6,
+            "median": 21.90049999999792,
+            "min": 21.675300000002608,
+            "max": 22.26779999997234
+          },
+          "firstBodyMs": {
+            "n": 3,
+            "median": 16828.629699999998,
+            "min": 7136.160099999979,
+            "max": 24076.688599999994
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.999908842208102,
+            "min": 11.992509672691742,
+            "max": 12.013698925256474
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 24585.782549999974,
+            "min": 24570.796199999997,
+            "max": 24613.917399999977
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 2048,
+            "min": 2048,
+            "max": 2048
+          },
+          "firstBodyToken": {
+            "n": 3,
+            "median": 1417,
+            "min": 609,
+            "max": 2005
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 83.33396926950721,
+            "min": 83.23831038396457,
+            "max": 83.38538198364847
+          },
+          "natural": 0,
+          "capped": 6,
+          "bodySeen": 3
+        },
+        "B": {
+          "ttftMs": {
+            "n": 6,
+            "median": 21.869750000012573,
+            "min": 21.743400000035763,
+            "max": 22.520499999984168
+          },
+          "firstBodyMs": {
+            "n": 3,
+            "median": 16783.4335,
+            "min": 7124.097300000023,
+            "max": 23998.771699999983
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.970639716658521,
+            "min": 11.965517928676112,
+            "max": 11.976321299462635
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 24526.125399999997,
+            "min": 24515.667499999996,
+            "max": 24537.35030000005
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 2048,
+            "min": 2048,
+            "max": 2048
+          },
+          "firstBodyToken": {
+            "n": 3,
+            "median": 1417,
+            "min": 609,
+            "max": 2005
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 83.53772936932322,
+            "min": 83.4980938633359,
+            "max": 83.57348223125699
+          },
+          "natural": 0,
+          "capped": 6,
+          "bodySeen": 3
+        }
+      },
+      "paired": {
+        "count": 6,
+        "ttftMs": {
+          "savedMs": {
+            "n": 6,
+            "median": -0.038250000012340024,
+            "min": -0.2527000000118278,
+            "max": 0.27499999999417923
+          },
+          "percent": {
+            "n": 6,
+            "median": -0.17651024278158012,
+            "min": -1.1348224791499106,
+            "max": 1.2484054457453486
+          },
+          "bFaster": 3
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 3,
+            "median": 45.1961999999985,
+            "min": 12.062799999956042,
+            "max": 77.91690000001108
+          },
+          "percent": {
+            "n": 3,
+            "median": 0.2685673213190909,
+            "min": 0.16903768736853397,
+            "max": 0.3236196691932536
+          },
+          "bFaster": 3
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 0.028569907181245746,
+            "min": 0.025822667317996206,
+            "max": 0.03883629702003688
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.23817716046751203,
+            "min": 0.2151504546976546,
+            "max": 0.323266774551767
+          },
+          "bFaster": 6
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 58.54809999999998,
+            "min": 52.87049999990268,
+            "max": 79.30959999997867
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.2382291729067343,
+            "min": 0.2150062027905908,
+            "max": 0.3222144557939344
+          },
+          "bFaster": 6
+        }
+      },
+      "identicalPairs": {
+        "count": 6,
+        "ttftMs": {
+          "savedMs": {
+            "n": 6,
+            "median": -0.038250000012340024,
+            "min": -0.2527000000118278,
+            "max": 0.27499999999417923
+          },
+          "percent": {
+            "n": 6,
+            "median": -0.17651024278158012,
+            "min": -1.1348224791499106,
+            "max": 1.2484054457453486
+          },
+          "bFaster": 3
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 3,
+            "median": 45.1961999999985,
+            "min": 12.062799999956042,
+            "max": 77.91690000001108
+          },
+          "percent": {
+            "n": 3,
+            "median": 0.2685673213190909,
+            "min": 0.16903768736853397,
+            "max": 0.3236196691932536
+          },
+          "bFaster": 3
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 0.028569907181245746,
+            "min": 0.025822667317996206,
+            "max": 0.03883629702003688
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.23817716046751203,
+            "min": 0.2151504546976546,
+            "max": 0.323266774551767
+          },
+          "bFaster": 6
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 6,
+            "median": 58.54809999999998,
+            "min": 52.87049999990268,
+            "max": 79.30959999997867
+          },
+          "percent": {
+            "n": 6,
+            "median": 0.2382291729067343,
+            "min": 0.2150062027905908,
+            "max": 0.3222144557939344
+          },
+          "bFaster": 6
+        }
+      },
+      "naturalPairs": {
+        "count": 0,
+        "ttftMs": {
+          "savedMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "percent": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "bFaster": 0
+        },
+        "firstBodyMs": {
+          "savedMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "percent": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "bFaster": 0
+        },
+        "tpotMs": {
+          "savedMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "percent": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "bFaster": 0
+        },
+        "totalMs": {
+          "savedMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "percent": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "bFaster": 0
+        }
+      },
+      "naturalMedians": null,
+      "capMedians": {
+        "A": {
+          "ttftMs": {
+            "n": 6,
+            "median": 21.90049999999792,
+            "min": 21.675300000002608,
+            "max": 22.26779999997234
+          },
+          "firstBodyMs": {
+            "n": 3,
+            "median": 16828.629699999998,
+            "min": 7136.160099999979,
+            "max": 24076.688599999994
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.999908842208102,
+            "min": 11.992509672691742,
+            "max": 12.013698925256474
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 24585.782549999974,
+            "min": 24570.796199999997,
+            "max": 24613.917399999977
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 2048,
+            "min": 2048,
+            "max": 2048
+          },
+          "firstBodyToken": {
+            "n": 3,
+            "median": 1417,
+            "min": 609,
+            "max": 2005
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 83.33396926950721,
+            "min": 83.23831038396457,
+            "max": 83.38538198364847
+          },
+          "natural": 0,
+          "capped": 6,
+          "bodySeen": 3
+        },
+        "B": {
+          "ttftMs": {
+            "n": 6,
+            "median": 21.869750000012573,
+            "min": 21.743400000035763,
+            "max": 22.520499999984168
+          },
+          "firstBodyMs": {
+            "n": 3,
+            "median": 16783.4335,
+            "min": 7124.097300000023,
+            "max": 23998.771699999983
+          },
+          "tpotMs": {
+            "n": 6,
+            "median": 11.970639716658521,
+            "min": 11.965517928676112,
+            "max": 11.976321299462635
+          },
+          "totalMs": {
+            "n": 6,
+            "median": 24526.125399999997,
+            "min": 24515.667499999996,
+            "max": 24537.35030000005
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 2048,
+            "min": 2048,
+            "max": 2048
+          },
+          "firstBodyToken": {
+            "n": 3,
+            "median": 1417,
+            "min": 609,
+            "max": 2005
+          },
+          "tokPerSec": {
+            "n": 6,
+            "median": 83.53772936932322,
+            "min": 83.4980938633359,
+            "max": 83.57348223125699
+          },
+          "natural": 0,
+          "capped": 6,
+          "bodySeen": 3
+        }
+      },
+      "reasons": [
+        {
+          "seed": 42,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        },
+        {
+          "seed": 137,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        },
+        {
+          "seed": 271,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        },
+        {
+          "seed": 509,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        },
+        {
+          "seed": 1009,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        },
+        {
+          "seed": 2026,
+          "tokensA": 2048,
+          "tokensB": 2048,
+          "stopA": "length",
+          "stopB": "length",
+          "identical": true
+        }
+      ]
+    }
+  },
+  "allIdentical": true
+}

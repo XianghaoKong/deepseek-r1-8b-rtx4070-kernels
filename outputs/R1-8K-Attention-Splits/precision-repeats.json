@@ -1,0 +1,16 @@
+[
+  {
+    "split": 8,
+    "bytes": 39503360,
+    "original_sha256": "4c87add8e27709deea8c2189fea0d2b8764c1bad66a34b7ecafd41138e1b38e0",
+    "repeat_sha256": "4c87add8e27709deea8c2189fea0d2b8764c1bad66a34b7ecafd41138e1b38e0",
+    "bitwise_equal": true
+  },
+  {
+    "split": 34,
+    "bytes": 39503360,
+    "original_sha256": "a5c222b286efcf52e9040bb6bb3c8acc131277f3de72aa53b0665a51fc3a0320",
+    "repeat_sha256": "a5c222b286efcf52e9040bb6bb3c8acc131277f3de72aa53b0665a51fc3a0320",
+    "bitwise_equal": true
+  }
+]

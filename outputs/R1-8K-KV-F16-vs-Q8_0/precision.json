@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "steps": 64,
+    "vocab": 151936,
+    "decode_logits": 9723904,
+    "top1_matches": 62,
+    "mismatching_steps": [
+      1,
+      38
+    ],
+    "mean_top5_overlap": 4.84375,
+    "mae": 0.15998690594229437,
+    "rmse": 0.3057724395528455,
+    "relative_l2": 0.05022708334156226,
+    "p99_abs": 1.3773009777069092,
+    "max_abs": 7.038323402404785,
+    "max_abs_step": 14,
+    "max_abs_token": 96136,
+    "mean_kl": 0.036356089627033,
+    "mean_target_nll_f16": 1.7940486929472752,
+    "mean_target_nll_q8": 1.7755592670887141,
+    "mean_target_nll_delta": -0.01848942585856106
+  },
+  "prefill": {
+    "stage": "prefill",
+    "step": 0,
+    "target": 1323,
+    "f16_top1": 1323,
+    "q8_top1": 1323,
+    "top1_match": true,
+    "top5_overlap": 5,
+    "f16_top1_margin": 16.857730865478516,
+    "q8_top1_margin": 16.33910369873047,
+    "f16_gap_to_q8_top1": 0,
+    "different_values": 151936,
+    "mae": 0.29632937032890233,
+    "rmse": 0.3661166902070044,
+    "max_abs": 2.4212677478790283,
+    "max_abs_token": 2996,
+    "kl_f16_to_q8": 1.8497814613382957e-8,
+    "f16_next_nll": 1.4282840510304595e-7,
+    "q8_next_nll": 2.245629175945396e-7
+  },
+  "controls": [
+    {
+      "name": "f16_repeat",
+      "bytes": 39503360,
+      "bitwise_equal": true,
+      "first_sha256": "123c69d07202b7f9bd558f2ac457e6bd8030b5aea63545ab25199238a099d7bc",
+      "second_sha256": "123c69d07202b7f9bd558f2ac457e6bd8030b5aea63545ab25199238a099d7bc"
+    },
+    {
+      "name": "q8_0_repeat",
+      "bytes": 39503360,
+      "bitwise_equal": true,
+      "first_sha256": "31feab458948457c45f1260d66f7b192d9cc3aa8c847126ac3b3d73b23b6299c",
+      "second_sha256": "31feab458948457c45f1260d66f7b192d9cc3aa8c847126ac3b3d73b23b6299c"
+    },
+    {
+      "name": "f16_previous_17",
+      "bytes": 39503360,
+      "bitwise_equal": true,
+      "first_sha256": "123c69d07202b7f9bd558f2ac457e6bd8030b5aea63545ab25199238a099d7bc",
+      "second_sha256": "123c69d07202b7f9bd558f2ac457e6bd8030b5aea63545ab25199238a099d7bc"
+    }
+  ]
+}

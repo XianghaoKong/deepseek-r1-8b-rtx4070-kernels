@@ -1,0 +1,15 @@
+A matches the stock kernel (400 SASS instructions).
+
+B: packed Q4 weight loads across up and gate
+0210  LDG.E R28, [R10.64+0x10]
+0240  LDG.E R26, [R10.64+0x14]
+0280  LDG.E R29, [R2.64+0x10]
+0290  LDG.E R19, [R2.64+0x14]
+02c0  LDG.E R27, [R10.64+0x18]
+02d0  LDG.E R21, [R2.64+0x18]
+0330  LDG.E R33, [R2.64+0x1c]
+0360  LDG.E R32, [R10.64+0x1c]
+
+C: packed Q4 weight loads across up and gate
+0210  LDG.E.128 R8, [R8.64+0x10]
+0270  LDG.E.128 R4, [R4.64+0x10]

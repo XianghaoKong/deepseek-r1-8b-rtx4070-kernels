@@ -1,0 +1,124 @@
+{
+  "weights": {
+    "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+    "source_format": "BF16",
+    "calibration": "stock ggml Q3_K without an importance matrix",
+    "baseline": "OLLAMA_MODELS/blobs/sha256-e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d",
+    "model": "work/r1-ffn-q3k/DeepSeek-R1-0528-Qwen3-8B-up-gate-Q3_K.gguf",
+    "target_tensors": 72,
+    "identical_other_tensors": 327,
+    "stock_bytes": 5225373760,
+    "candidate_bytes": 4744077376
+  },
+  "memory": {
+    "A": {
+      "weights_mib": 4643.78,
+      "kv_mib": 36.0,
+      "compute_mib": 41.13
+    },
+    "B": {
+      "weights_mib": 4184.78,
+      "kv_mib": 36.0,
+      "compute_mib": 41.13
+    }
+  },
+  "speed": {
+    "arms": {
+      "A": {
+        "tpot_ms": 11.395575,
+        "tok_s": 86.64521097531554
+      },
+      "B": {
+        "tpot_ms": 10.383575,
+        "tok_s": 95.11100712597141
+      }
+    },
+    "paired": {
+      "saved_ms": 1.0097250000000013,
+      "saved_pct": 8.856734182099135,
+      "lower_in": 8,
+      "rounds": 8,
+      "min_saved_ms": 0.9627499999999998,
+      "max_saved_ms": 1.2289999999999992
+    }
+  },
+  "trace": {
+    "arms": {
+      "A": {
+        "ffn_ms": 4.3616225,
+        "grid_block_regs": [
+          12288,
+          1,
+          1,
+          32,
+          4,
+          1,
+          56
+        ]
+      },
+      "B": {
+        "ffn_ms": 3.359228,
+        "grid_block_regs": [
+          6144,
+          1,
+          1,
+          32,
+          4,
+          1,
+          94
+        ]
+      }
+    },
+    "paired": {
+      "saved_ms": 1.0023945000000003,
+      "saved_pct": 22.982147125295697,
+      "lower_in": 3,
+      "rounds": 3,
+      "min_saved_ms": 0.9984229999999998,
+      "max_saved_ms": 1.0033224999999995
+    },
+    "other_kernel_differences_by_step": []
+  },
+  "ncu": {
+    "A": {
+      "read_bytes": 56638208.0,
+      "write_bytes": 203264.0,
+      "time_ns": 122720.0,
+      "dram_peak_pct": 94.25,
+      "instructions": 20029440.0,
+      "kernel": "void mul_mat_vec_q<12, 1, 1, 0, 0>(const void *, const void *, const int *, ggml_cuda_mm_fusion_args_device, float *, unsigned int, uint3, unsigned int, unsigned int, unsigned int, uint3, unsigned int, unsigned int, unsigned int, uint3, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "grid": "(12288, 1, 1)",
+      "block": "(32, 4, 1)"
+    },
+    "B": {
+      "read_bytes": 43281408.0,
+      "write_bytes": 210304.0,
+      "time_ns": 94848.0,
+      "dram_peak_pct": 93.34,
+      "instructions": 15802368.0,
+      "kernel": "void mul_mat_vec_q<11, 1, 1, 0, 0>(const void *, const void *, const int *, ggml_cuda_mm_fusion_args_device, float *, unsigned int, uint3, unsigned int, unsigned int, unsigned int, uint3, unsigned int, unsigned int, unsigned int, uint3, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "grid": "(6144, 1, 1)",
+      "block": "(32, 4, 1)"
+    }
+  },
+  "accuracy": {
+    "operator": {
+      "positions": 16,
+      "layers": 36,
+      "values": 7077888,
+      "relative_l2": 0.10699643643119224,
+      "median_relative_l2": 0.1996472195537562,
+      "max_abs": 44.3194580078125
+    },
+    "logits": {
+      "decode_positions": 16,
+      "top1_agree": 9,
+      "top1_a_in_b_top5": 15,
+      "mean_kl": 0.1694588309603085,
+      "max_kl": 0.5786254990685965,
+      "mean_target_nll_a": 3.701201431368108,
+      "mean_target_nll_b": 3.9150165178284135,
+      "baseline_bitwise_matches_previous": true
+    }
+  }
+}

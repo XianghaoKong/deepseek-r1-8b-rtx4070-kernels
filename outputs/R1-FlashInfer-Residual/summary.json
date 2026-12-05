@@ -1,0 +1,601 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "fileType": "Q4_K_M",
+  "gpu": "RTX 4070",
+  "endToEnd": {
+    "full": {
+      "A": {
+        "decode": {
+          "ms": {
+            "median": 11.365275,
+            "min": 11.3561,
+            "max": 11.369250000000001
+          },
+          "tokPerSec": 87.98731222957649,
+          "pairedLatencyChangePercent": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fasterRounds": 0,
+          "pairedChanges": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.884149999999998,
+            "min": 20.7752,
+            "max": 20.9316
+          },
+          "tokPerSec": 3064.525010594159,
+          "pairedLatencyChangePercent": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fasterRounds": 0,
+          "pairedChanges": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "F": {
+        "decode": {
+          "ms": {
+            "median": 11.4015,
+            "min": 11.3943,
+            "max": 11.41765
+          },
+          "tokPerSec": 87.70775775117309,
+          "pairedLatencyChangePercent": {
+            "median": 0.3193949122622275,
+            "min": 0.22033115640871515,
+            "max": 0.5079247707956425
+          },
+          "fasterRounds": 0,
+          "pairedChanges": [
+            0.22033115640871515,
+            0.33129919441059474,
+            0.2621347266937635,
+            0.5079247707956425,
+            0.40286718151478773,
+            0.30749063011386024
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.9039,
+            "min": 20.773,
+            "max": 21.0783
+          },
+          "tokPerSec": 3061.6296480561045,
+          "pairedLatencyChangePercent": {
+            "median": 0.1316149414791412,
+            "min": -0.7242637925433226,
+            "max": 1.2688453075304418
+          },
+          "fasterRounds": 3,
+          "pairedChanges": [
+            0.7980669259501472,
+            -0.5681682199150884,
+            1.2688453075304418,
+            -0.047421287847204674,
+            -0.7242637925433226,
+            0.3106511708054871
+          ]
+        }
+      },
+      "M": {
+        "decode": {
+          "ms": {
+            "median": 11.3642,
+            "min": 11.3595,
+            "max": 11.3773
+          },
+          "tokPerSec": 87.99563541648334,
+          "pairedLatencyChangePercent": {
+            "median": 0.015634265681641057,
+            "min": -0.08575763572795658,
+            "max": 0.11395284376141124
+          },
+          "fasterRounds": 3,
+          "pairedChanges": [
+            -0.08575763572795658,
+            0.11395284376141124,
+            -0.043982336693593194,
+            0.064700989000821,
+            0.08013314430130869,
+            -0.03343245763753888
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.70785,
+            "min": 20.6713,
+            "max": 20.7511
+          },
+          "tokPerSec": 3090.615394645026,
+          "pairedLatencyChangePercent": {
+            "median": -0.709642315725928,
+            "min": -1.2435743087007234,
+            "max": -0.38651854133775476
+          },
+          "fasterRounds": 6,
+          "pairedChanges": [
+            -0.38651854133775476,
+            -1.0444339139466852,
+            -0.4107772578335944,
+            -0.7467655328667777,
+            -1.2435743087007234,
+            -0.6725190985850782
+          ]
+        }
+      }
+    },
+    "natural": {
+      "A": {
+        "decode": {
+          "ms": {
+            "median": 11.363299999999999,
+            "min": 11.35955,
+            "max": 11.3692
+          },
+          "tokPerSec": 88.00260487710437,
+          "pairedLatencyChangePercent": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fasterRounds": 0,
+          "pairedChanges": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.905250000000002,
+            "min": 20.7735,
+            "max": 20.971
+          },
+          "tokPerSec": 3061.4319369536356,
+          "pairedLatencyChangePercent": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "fasterRounds": 0,
+          "pairedChanges": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "N": {
+        "decode": {
+          "ms": {
+            "median": 11.365775,
+            "min": 11.3598,
+            "max": 11.36935
+          },
+          "tokPerSec": 87.98344151630664,
+          "pairedLatencyChangePercent": {
+            "median": 0.02025138439125107,
+            "min": -0.05145480772612565,
+            "max": 0.06778079514795365
+          },
+          "fasterRounds": 3,
+          "pairedChanges": [
+            -0.05145480772612565,
+            0.056763678286353425,
+            -0.03431980780906896,
+            -0.01187606664673213,
+            0.05237883542923427,
+            0.06778079514795365
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.91035,
+            "min": 20.857,
+            "max": 21.085
+          },
+          "tokPerSec": 3060.6852587355065,
+          "pairedLatencyChangePercent": {
+            "median": 0.21186478723274615,
+            "min": -0.25702160125887774,
+            "max": 0.6458326372215328
+          },
+          "fasterRounds": 3,
+          "pairedChanges": [
+            0.4500926661371585,
+            -0.026363091671666172,
+            -0.25702160125887774,
+            0.6255962339586141,
+            -0.2119534084399466,
+            0.6458326372215328
+          ]
+        }
+      },
+      "H": {
+        "decode": {
+          "ms": {
+            "median": 11.3629,
+            "min": 11.359200000000001,
+            "max": 11.37415
+          },
+          "tokPerSec": 88.00570276953947,
+          "pairedLatencyChangePercent": {
+            "median": 0.012104512316130078,
+            "min": -0.07213610852084829,
+            "max": 0.09195948502689344
+          },
+          "fasterRounds": 3,
+          "pairedChanges": [
+            -0.06244942476163473,
+            -0.00660042770771474,
+            0.09195948502689344,
+            -0.07213610852084829,
+            0.04137487840627507,
+            0.030809452339974897
+          ]
+        },
+        "prefill": {
+          "ms": {
+            "median": 20.80265,
+            "min": 20.6859,
+            "max": 20.8744
+          },
+          "tokPerSec": 3076.5311150262105,
+          "pairedLatencyChangePercent": {
+            "median": -0.3905617257350058,
+            "min": -0.915600534657246,
+            "max": -0.06663438813812039
+          },
+          "fasterRounds": 6,
+          "pairedChanges": [
+            -0.4216910968300902,
+            -0.34463750748950917,
+            -0.7453149587525743,
+            -0.06663438813812039,
+            -0.915600534657246,
+            -0.3594323546399214
+          ]
+        }
+      }
+    }
+  },
+  "isolated": {
+    "1": {
+      "all": {
+        "samples": 72,
+        "nodes": [
+          "ffn_inp-0",
+          "l_out-0",
+          "ffn_inp-18",
+          "l_out-18"
+        ],
+        "A": {
+          "median": 2.784,
+          "min": 2.752,
+          "max": 2.847
+        },
+        "F": {
+          "median": 2.592,
+          "min": 2.11,
+          "max": 3.072
+        },
+        "M": {
+          "median": 2.1325000000000003,
+          "min": 2.107,
+          "max": 2.208
+        }
+      },
+      "noCopy": {
+        "samples": 36,
+        "nodes": [
+          "l_out-0",
+          "ffn_inp-18"
+        ],
+        "A": {
+          "median": 2.784,
+          "min": 2.752,
+          "max": 2.841
+        },
+        "F": {
+          "median": 2.142,
+          "min": 2.11,
+          "max": 2.208
+        },
+        "M": {
+          "median": 2.112,
+          "min": 2.11,
+          "max": 2.208
+        }
+      },
+      "oneCopy": {
+        "samples": 36,
+        "nodes": [
+          "ffn_inp-0",
+          "l_out-18"
+        ],
+        "A": {
+          "median": 2.784,
+          "min": 2.752,
+          "max": 2.847
+        },
+        "F": {
+          "median": 3.008,
+          "min": 2.976,
+          "max": 3.072
+        },
+        "M": {
+          "median": 2.1345,
+          "min": 2.107,
+          "max": 2.198
+        }
+      }
+    },
+    "64": {
+      "all": {
+        "samples": 72,
+        "nodes": [
+          "ffn_inp-0",
+          "l_out-0",
+          "ffn_inp-18",
+          "l_out-18"
+        ],
+        "A": {
+          "median": 11.536,
+          "min": 11.231999,
+          "max": 11.84
+        },
+        "F": {
+          "median": 10.943999999999999,
+          "min": 9.696,
+          "max": 12.288
+        },
+        "M": {
+          "median": 9.808,
+          "min": 9.664,
+          "max": 9.983999
+        }
+      },
+      "noCopy": {
+        "samples": 36,
+        "nodes": [
+          "l_out-0",
+          "ffn_inp-18"
+        ],
+        "A": {
+          "median": 11.536,
+          "min": 11.231999,
+          "max": 11.84
+        },
+        "F": {
+          "median": 9.856,
+          "min": 9.696,
+          "max": 10.016
+        },
+        "M": {
+          "median": 9.808,
+          "min": 9.696,
+          "max": 9.983999
+        }
+      },
+      "oneCopy": {
+        "samples": 36,
+        "nodes": [
+          "ffn_inp-0",
+          "l_out-18"
+        ],
+        "A": {
+          "median": 11.536,
+          "min": 11.296,
+          "max": 11.84
+        },
+        "F": {
+          "median": 12.0639995,
+          "min": 11.872,
+          "max": 12.288
+        },
+        "M": {
+          "median": 9.808,
+          "min": 9.664,
+          "max": 9.92
+        }
+      }
+    }
+  },
+  "correctness": {
+    "F": {
+      "norm": {
+        "calls": 355,
+        "elements": 19517440,
+        "changed": 614633,
+        "outsideTolerance": 0,
+        "nonfinite": 0,
+        "maxULP": 4,
+        "maxAbs": 0.0000152587891
+      },
+      "residual": {
+        "calls": 355,
+        "elements": 19517440,
+        "changed": 0,
+        "outsideTolerance": 0,
+        "nonfinite": 0,
+        "maxULP": 0,
+        "maxAbs": 0
+      },
+      "model": {
+        "positions": 97,
+        "vocab": 151936,
+        "changed": 14737772,
+        "nonfinite": 0,
+        "topMismatch": 0,
+        "maxAbs": 5.748588085,
+        "relativeL2": 0.07519941602,
+        "maxRowRelativeL2": 0.6491532233
+      }
+    },
+    "M": {
+      "norm": {
+        "calls": 355,
+        "elements": 19517440,
+        "changed": 0,
+        "outsideTolerance": 0,
+        "nonfinite": 0,
+        "maxULP": 0,
+        "maxAbs": 0
+      },
+      "residual": {
+        "calls": 355,
+        "elements": 19517440,
+        "changed": 0,
+        "outsideTolerance": 0,
+        "nonfinite": 0,
+        "maxULP": 0,
+        "maxAbs": 0
+      },
+      "model": {
+        "positions": 97,
+        "vocab": 151936,
+        "changed": 0,
+        "nonfinite": 0,
+        "topMismatch": 0,
+        "maxAbs": 0,
+        "relativeL2": 0,
+        "maxRowRelativeL2": 0
+      }
+    },
+    "A": {
+      "model": {
+        "positions": 97,
+        "vocab": 151936,
+        "changed": 0,
+        "nonfinite": 0,
+        "topMismatch": 0,
+        "maxAbs": 0,
+        "relativeL2": 0,
+        "maxRowRelativeL2": 0
+      }
+    },
+    "N": {
+      "model": {
+        "positions": 97,
+        "vocab": 151936,
+        "changed": 14737778,
+        "nonfinite": 0,
+        "topMismatch": 0,
+        "maxAbs": 6.174819469,
+        "relativeL2": 0.069810971,
+        "maxRowRelativeL2": 0.7013432225
+      }
+    },
+    "H": {
+      "model": {
+        "positions": 97,
+        "vocab": 151936,
+        "changed": 0,
+        "nonfinite": 0,
+        "topMismatch": 0,
+        "maxAbs": 0,
+        "relativeL2": 0,
+        "maxRowRelativeL2": 0
+      }
+    }
+  },
+  "dispatch": {
+    "F": [
+      {
+        "rows": 1,
+        "sites": 285,
+        "splitProjections": 280,
+        "copies": 145,
+        "oneCopy": 145,
+        "twoCopies": 0
+      },
+      {
+        "rows": 64,
+        "sites": 70,
+        "splitProjections": 0,
+        "copies": 35,
+        "oneCopy": 35,
+        "twoCopies": 0
+      }
+    ],
+    "M": [
+      {
+        "rows": 1,
+        "sites": 285,
+        "splitProjections": 280,
+        "copies": 0,
+        "oneCopy": 0,
+        "twoCopies": 0
+      },
+      {
+        "rows": 64,
+        "sites": 70,
+        "splitProjections": 0,
+        "copies": 0,
+        "oneCopy": 0,
+        "twoCopies": 0
+      }
+    ],
+    "N": [
+      {
+        "rows": 1,
+        "sites": 5,
+        "splitProjections": 0,
+        "copies": 5,
+        "oneCopy": 5,
+        "twoCopies": 0
+      },
+      {
+        "rows": 64,
+        "sites": 70,
+        "splitProjections": 0,
+        "copies": 35,
+        "oneCopy": 35,
+        "twoCopies": 0
+      }
+    ],
+    "H": [
+      {
+        "rows": 1,
+        "sites": 5,
+        "splitProjections": 0,
+        "copies": 0,
+        "oneCopy": 0,
+        "twoCopies": 0
+      },
+      {
+        "rows": 64,
+        "sites": 70,
+        "splitProjections": 0,
+        "copies": 0,
+        "oneCopy": 0,
+        "twoCopies": 0
+      }
+    ]
+  }
+}

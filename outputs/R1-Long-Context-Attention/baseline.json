@@ -1,0 +1,640 @@
+{
+  "lengths": [
+    512,
+    2048,
+    4096,
+    8192
+  ],
+  "rounds": 8,
+  "positions": 64,
+  "nCtx": 9216,
+  "corpus": "llama.cpp/tools/server/README.md",
+  "llamaRevision": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "corpusSHA256": "836badc97b0453be95d2b9a34435cb7c644f3cf94f45822284e658e8dd8fab33",
+  "control": "document_tokens=40347\r\ncapacity=9216\r\ncontinuation_offset=8192",
+  "tokenIds": [
+    1323,
+    9685,
+    9974,
+    25,
+    369,
+    4763,
+    7966,
+    11,
+    419,
+    686,
+    3930,
+    1177,
+    53972,
+    12,
+    4670,
+    1330,
+    311,
+    47422,
+    553,
+    1638,
+    9480,
+    14,
+    2235,
+    3160,
+    25,
+    19504,
+    38100,
+    13905,
+    52499,
+    8,
+    49777,
+    91,
+    1565,
+    313,
+    1963,
+    41935,
+    63,
+    760,
+    7283,
+    8315,
+    3856,
+    304,
+    444,
+    80001,
+    12853,
+    448,
+    4302,
+    8970,
+    389,
+    279,
+    3538,
+    25,
+    279,
+    7375,
+    429,
+    1598,
+    304,
+    279,
+    6929,
+    323,
+    79148,
+    16293,
+    279,
+    6929
+  ],
+  "speed": {
+    "512": {
+      "tokenMs": {
+        "n": 8,
+        "median": 11.6681,
+        "min": 11.656600000000001,
+        "max": 11.775749999999999,
+        "mean": 11.67880625
+      },
+      "afterFourMs": {
+        "n": 8,
+        "median": 11.66655,
+        "min": 11.652899999999999,
+        "max": 11.775749999999999,
+        "mean": 11.6776125
+      },
+      "prefillMs": {
+        "n": 8,
+        "median": 105.45689999999999,
+        "min": 104.4153,
+        "max": 106.4697,
+        "mean": 105.4636
+      },
+      "tokPerSec": 85.70375639564281
+    },
+    "2048": {
+      "tokenMs": {
+        "n": 8,
+        "median": 12.299925,
+        "min": 12.276599999999998,
+        "max": 12.31205,
+        "mean": 12.2968125
+      },
+      "afterFourMs": {
+        "n": 8,
+        "median": 12.298475,
+        "min": 12.2758,
+        "max": 12.311250000000001,
+        "mean": 12.295337499999999
+      },
+      "prefillMs": {
+        "n": 8,
+        "median": 437.10905,
+        "min": 431.3177,
+        "max": 440.4491,
+        "mean": 436.4070125
+      },
+      "tokPerSec": 81.30130874781757
+    },
+    "4096": {
+      "tokenMs": {
+        "n": 8,
+        "median": 13.08465,
+        "min": 13.0617,
+        "max": 13.09215,
+        "mean": 13.079687499999999
+      },
+      "afterFourMs": {
+        "n": 8,
+        "median": 13.08215,
+        "min": 13.05995,
+        "max": 13.0906,
+        "mean": 13.07785625
+      },
+      "prefillMs": {
+        "n": 8,
+        "median": 915.0205,
+        "min": 908.1587,
+        "max": 917.6988,
+        "mean": 913.788175
+      },
+      "tokPerSec": 76.42542979751083
+    },
+    "8192": {
+      "tokenMs": {
+        "n": 8,
+        "median": 14.62565,
+        "min": 14.57845,
+        "max": 14.639199999999999,
+        "mean": 14.620812500000001
+      },
+      "afterFourMs": {
+        "n": 8,
+        "median": 14.623375,
+        "min": 14.5757,
+        "max": 14.638349999999999,
+        "mean": 14.6191
+      },
+      "prefillMs": {
+        "n": 8,
+        "median": 1982.41985,
+        "min": 1965.5215,
+        "max": 1992.4082,
+        "mean": 1980.7497624999999
+      },
+      "tokPerSec": 68.37302957475394
+    }
+  },
+  "systems": {
+    "512": {
+      "mainUs": {
+        "n": 64,
+        "median": 430.0905,
+        "min": 421.74,
+        "max": 431.947,
+        "mean": 429.87887500000005
+      },
+      "mergeUs": {
+        "n": 64,
+        "median": 40.8,
+        "min": 39.776,
+        "max": 43.81,
+        "mean": 40.77434375000002
+      },
+      "extraUs": {
+        "n": 64,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "attnMs": {
+        "n": 64,
+        "median": 0.470812,
+        "min": 0.461835,
+        "max": 0.472843,
+        "mean": 0.47065321875000005
+      },
+      "otherMs": {
+        "n": 64,
+        "median": 11.0488335,
+        "min": 11.032355,
+        "max": 11.117586,
+        "mean": 11.049376093749999
+      },
+      "allMs": {
+        "n": 64,
+        "median": 11.52011,
+        "min": 11.49419,
+        "max": 11.584925,
+        "mean": 11.5200293125
+      },
+      "spanMs": {
+        "n": 64,
+        "median": 11.550966,
+        "min": 11.524086,
+        "max": 24.713779,
+        "mean": 11.756298781250003
+      },
+      "gpuSharePct": {
+        "n": 64,
+        "median": 4.0878879844390905,
+        "min": 4.006390937863107,
+        "max": 4.103829241377036,
+        "mean": 4.085520691734506
+      },
+      "attnToWallPct": 4.035035695614539,
+      "attnCutRequiredForFivePctWall": 123.91464108816258
+    },
+    "2048": {
+      "mainUs": {
+        "n": 64,
+        "median": 1003.6965,
+        "min": 986.675,
+        "max": 1009.502,
+        "mean": 1002.8014999999998
+      },
+      "mergeUs": {
+        "n": 64,
+        "median": 50.7215,
+        "min": 49.697,
+        "max": 54.272,
+        "mean": 50.67410937499999
+      },
+      "extraUs": {
+        "n": 64,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "attnMs": {
+        "n": 64,
+        "median": 1.054283,
+        "min": 1.036404,
+        "max": 1.060222,
+        "mean": 1.0534756093749997
+      },
+      "otherMs": {
+        "n": 64,
+        "median": 11.077572,
+        "min": 11.061827,
+        "max": 11.150282,
+        "mean": 11.077936624999998
+      },
+      "allMs": {
+        "n": 64,
+        "median": 12.1329605,
+        "min": 12.098231,
+        "max": 12.199875,
+        "mean": 12.131412234374997
+      },
+      "spanMs": {
+        "n": 64,
+        "median": 12.163862,
+        "min": 12.128005,
+        "max": 25.661612,
+        "mean": 12.372749984374996
+      },
+      "gpuSharePct": {
+        "n": 64,
+        "median": 8.691265509313183,
+        "min": 8.550066770629094,
+        "max": 8.736293532791322,
+        "mean": 8.683851504468656
+      },
+      "attnToWallPct": 8.571458769057536,
+      "attnCutRequiredForFivePctWall": 58.3331278224158
+    },
+    "4096": {
+      "mainUs": {
+        "n": 64,
+        "median": 1765.2435,
+        "min": 1724.3,
+        "max": 1779.115,
+        "mean": 1762.3841406250003
+      },
+      "mergeUs": {
+        "n": 64,
+        "median": 50.864999999999995,
+        "min": 49.408,
+        "max": 54.21,
+        "mean": 50.78757812500001
+      },
+      "extraUs": {
+        "n": 64,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "attnMs": {
+        "n": 64,
+        "median": 1.8159805,
+        "min": 1.773805,
+        "max": 1.830187,
+        "mean": 1.8131717187499996
+      },
+      "otherMs": {
+        "n": 64,
+        "median": 11.0878135,
+        "min": 11.068229,
+        "max": 11.154574,
+        "mean": 11.08769184375
+      },
+      "allMs": {
+        "n": 64,
+        "median": 12.902101,
+        "min": 12.844661,
+        "max": 12.936701,
+        "mean": 12.900863562499994
+      },
+      "spanMs": {
+        "n": 64,
+        "median": 12.938138,
+        "min": 12.874905,
+        "max": 29.614448,
+        "mean": 13.192833015625002
+      },
+      "gpuSharePct": {
+        "n": 64,
+        "median": 14.0752515284014,
+        "min": 13.775745454733784,
+        "max": 14.164630676805132,
+        "mean": 14.054534037277138
+      },
+      "attnToWallPct": 13.87870902163986,
+      "attnCutRequiredForFivePctWall": 36.02640556988359
+    },
+    "8192": {
+      "mainUs": {
+        "n": 64,
+        "median": 3288.4979999999996,
+        "min": 3195.084,
+        "max": 3295.886,
+        "mean": 3279.39325
+      },
+      "mergeUs": {
+        "n": 64,
+        "median": 51.042500000000004,
+        "min": 49.539,
+        "max": 54.306,
+        "mean": 50.99545312500002
+      },
+      "extraUs": {
+        "n": 64,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "attnMs": {
+        "n": 64,
+        "median": 3.3395225,
+        "min": 3.244623,
+        "max": 3.347023,
+        "mean": 3.3303887031249997
+      },
+      "otherMs": {
+        "n": 64,
+        "median": 11.0855405,
+        "min": 11.069892,
+        "max": 11.150729,
+        "mean": 11.085348499999995
+      },
+      "allMs": {
+        "n": 64,
+        "median": 14.424771499999999,
+        "min": 14.314515,
+        "max": 14.433941,
+        "mean": 14.415737203124998
+      },
+      "spanMs": {
+        "n": 64,
+        "median": 14.456157999999999,
+        "min": 14.34393,
+        "max": 27.90589,
+        "mean": 14.657835312500003
+      },
+      "gpuSharePct": {
+        "n": 64,
+        "median": 23.1508003461366,
+        "min": 22.566226373913455,
+        "max": 23.191687856854706,
+        "mean": 23.10225638899351
+      },
+      "attnToWallPct": 22.833327065805623,
+      "attnCutRequiredForFivePctWall": 21.897816229715477
+    }
+  },
+  "geom": {
+    "512": {
+      "main": "void flash_attn_ext_vec<(int)128, (int)1, (ggml_type)1, (ggml_type)1, (bool)0>|1|4|32|32|4|1",
+      "merge": "void flash_attn_combine_results<(int)128>|1|32|1|128|1|1",
+      "kernelCounts": [
+        654
+      ],
+      "streams": [
+        14
+      ]
+    },
+    "2048": {
+      "main": "void flash_attn_ext_vec<(int)128, (int)1, (ggml_type)1, (ggml_type)1, (bool)0>|1|17|32|32|4|1",
+      "merge": "void flash_attn_combine_results<(int)128>|1|32|1|128|1|1",
+      "kernelCounts": [
+        654
+      ],
+      "streams": [
+        14
+      ]
+    },
+    "4096": {
+      "main": "void flash_attn_ext_vec<(int)128, (int)1, (ggml_type)1, (ggml_type)1, (bool)0>|1|17|32|32|4|1",
+      "merge": "void flash_attn_combine_results<(int)128>|1|32|1|128|1|1",
+      "kernelCounts": [
+        654
+      ],
+      "streams": [
+        14
+      ]
+    },
+    "8192": {
+      "main": "void flash_attn_ext_vec<(int)128, (int)1, (ggml_type)1, (ggml_type)1, (bool)0>|1|17|32|32|4|1",
+      "merge": "void flash_attn_combine_results<(int)128>|1|32|1|128|1|1",
+      "kernelCounts": [
+        654
+      ],
+      "streams": [
+        14
+      ]
+    }
+  },
+  "shapeSamples": {
+    "512": {
+      "visibleAtCapture": 544,
+      "kvTensorRows": 768,
+      "layers": [
+        "node_28",
+        "node_63",
+        "node_98",
+        "node_133",
+        "node_168",
+        "node_203",
+        "node_238",
+        "node_273",
+        "node_308",
+        "node_343",
+        "node_378",
+        "node_413",
+        "node_448",
+        "node_483",
+        "node_518",
+        "node_553",
+        "node_588",
+        "node_623",
+        "node_658",
+        "node_693",
+        "node_728",
+        "node_763",
+        "node_798",
+        "node_833",
+        "node_868",
+        "node_903",
+        "node_938",
+        "node_973",
+        "node_1008",
+        "node_1043",
+        "node_1078",
+        "node_1113",
+        "node_1148",
+        "node_1183",
+        "node_1218",
+        "node_1253"
+      ]
+    },
+    "2048": {
+      "visibleAtCapture": 2080,
+      "kvTensorRows": 2304,
+      "layers": [
+        "node_28",
+        "node_63",
+        "node_98",
+        "node_133",
+        "node_168",
+        "node_203",
+        "node_238",
+        "node_273",
+        "node_308",
+        "node_343",
+        "node_378",
+        "node_413",
+        "node_448",
+        "node_483",
+        "node_518",
+        "node_553",
+        "node_588",
+        "node_623",
+        "node_658",
+        "node_693",
+        "node_728",
+        "node_763",
+        "node_798",
+        "node_833",
+        "node_868",
+        "node_903",
+        "node_938",
+        "node_973",
+        "node_1008",
+        "node_1043",
+        "node_1078",
+        "node_1113",
+        "node_1148",
+        "node_1183",
+        "node_1218",
+        "node_1253"
+      ]
+    },
+    "4096": {
+      "visibleAtCapture": 4128,
+      "kvTensorRows": 4352,
+      "layers": [
+        "node_28",
+        "node_63",
+        "node_98",
+        "node_133",
+        "node_168",
+        "node_203",
+        "node_238",
+        "node_273",
+        "node_308",
+        "node_343",
+        "node_378",
+        "node_413",
+        "node_448",
+        "node_483",
+        "node_518",
+        "node_553",
+        "node_588",
+        "node_623",
+        "node_658",
+        "node_693",
+        "node_728",
+        "node_763",
+        "node_798",
+        "node_833",
+        "node_868",
+        "node_903",
+        "node_938",
+        "node_973",
+        "node_1008",
+        "node_1043",
+        "node_1078",
+        "node_1113",
+        "node_1148",
+        "node_1183",
+        "node_1218",
+        "node_1253"
+      ]
+    },
+    "8192": {
+      "visibleAtCapture": 8224,
+      "kvTensorRows": 8448,
+      "layers": [
+        "node_28",
+        "node_63",
+        "node_98",
+        "node_133",
+        "node_168",
+        "node_203",
+        "node_238",
+        "node_273",
+        "node_308",
+        "node_343",
+        "node_378",
+        "node_413",
+        "node_448",
+        "node_483",
+        "node_518",
+        "node_553",
+        "node_588",
+        "node_623",
+        "node_658",
+        "node_693",
+        "node_728",
+        "node_763",
+        "node_798",
+        "node_833",
+        "node_868",
+        "node_903",
+        "node_938",
+        "node_973",
+        "node_1008",
+        "node_1043",
+        "node_1078",
+        "node_1113",
+        "node_1148",
+        "node_1183",
+        "node_1218",
+        "node_1253"
+      ]
+    }
+  },
+  "delta512to8192": {
+    "modelIncrease": 2.9575499999999995,
+    "gpuIncrease": 2.904661499999998,
+    "attnIncrease": 2.8687105,
+    "traceDeltaRatio": 0.9876229984113475,
+    "acrossRunsRatio": 0.9699617927000391
+  }
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "01-profile",
+    "title": "定位 FFN 主核和显存读量",
+    "conditions": {
+      "engine": "Ollama stream timing, then isolated llama.cpp CUDA runner",
+      "weight": "original GGUF; target up/gate tensors Q4_K",
+      "shape": "2 × [12288,4096], 144 bytes per group of 256 weights",
+      "stock_grid": [
+        12288,
+        1,
+        1
+      ],
+      "stock_block": [
+        32,
+        4,
+        1
+      ],
+      "warp_ab": "A original, B one warp per output row; 128 decode iterations on the short Hello prompt"
+    },
+    "source": [
+      "outputs/Measure-Ollama.ps1",
+      "outputs/Confirm-R1-Fusion.ps1",
+      "outputs/Compare-R1-Bytes.ps1",
+      "outputs/R1-warp-ab/mmvq.cu",
+      "outputs/R1-warp-ab/Build.ps1",
+      "outputs/R1-warp-ab/Run.ps1"
+    ],
+    "data": [
+      "outputs/R1-warp-ab/profile-summary.txt",
+      "outputs/R1-warp-ab/layer-pairs.csv",
+      "outputs/R1-warp-ab/matvec-counters.csv",
+      "outputs/R1-warp-ab/decode-runs.csv",
+      "outputs/R1-warp-ab/checks.csv",
+      "outputs/R1-warp-ab/timings.csv"
+    ]
+  },
+  {
+    "id": "02-small-operators",
+    "title": "RMSNorm 与 Q/K 输入量化",
+    "conditions": {
+      "model": "baseline Q4_K_M",
+      "normalization": "width 4096, FP32 input and scale, epsilon 1e-6; stock ggml, FlashInfer, matched reduction order",
+      "qk": "single-token Q/K input-quantization reuse, 36 layers; 64-token prefix, 96 teacher-forced decode steps, 16 discarded for speed",
+      "real_prompts": "two technical questions, 6 seeds per question, matched sampling, maximum 2048 new tokens"
+    },
+    "source": [
+      "work/r1-flashinfer/prepare.cjs",
+      "work/r1-flashinfer/compare.cuh",
+      "work/r1-residual/residual.inc",
+      "work/r1-residual/extract.cjs",
+      "work/r1-qk/qk.inc",
+      "work/r1-qk/run.ps1",
+      "work/r1-chat-ab/chat.cpp",
+      "work/r1-chat-ab/run.cjs"
+    ],
+    "data": [
+      "outputs/R1-FlashInfer-RMSNorm/decode-runs.csv",
+      "outputs/R1-FlashInfer-RMSNorm/operator-speed.csv",
+      "outputs/R1-FlashInfer-Residual/model-speed.csv",
+      "outputs/R1-QK-Quantization/decode-speed.csv",
+      "outputs/R1-QK-Quantization/graph-kernels.csv",
+      "outputs/R1-QK-RealPrompts/workload.json",
+      "outputs/R1-QK-RealPrompts/paired.csv"
+    ]
+  },
+  {
+    "id": "03-attention",
+    "title": "长上下文 Attention 分片和 KV 缓存",
+    "conditions": {
+      "decode_batch": 1,
+      "prefix_sweep": [
+        512,
+        2048,
+        4096,
+        8192
+      ],
+      "decode_steps": 64,
+      "n_ctx": 9216,
+      "split_comparison": {
+        "kv": "F16",
+        "splits": [
+          8,
+          17,
+          34
+        ],
+        "default": 17,
+        "speed_rounds": 12,
+        "trace_rounds": 6
+      },
+      "kv_comparison": {
+        "prefix": 8192,
+        "splits": 17,
+        "kv": [
+          "F16",
+          "Q8_0"
+        ],
+        "speed_rounds": 12,
+        "memory_rounds": 4,
+        "trace_rounds": 6
+      }
+    },
+    "source": [
+      "work/r1-long-attn/measure.cpp",
+      "work/r1-attn-splits/prepare.cjs",
+      "work/r1-attn-splits/run.cjs",
+      "work/r1-kv-formats/prepare-backend.cjs",
+      "work/r1-kv-formats/memory.hpp",
+      "work/r1-kv-formats/run.cjs"
+    ],
+    "data": [
+      "outputs/R1-Long-Context-Attention/baseline-summary.csv",
+      "outputs/R1-Long-Context-Attention/counter-samples.csv",
+      "outputs/R1-8K-Attention-Splits/paired-rounds.csv",
+      "outputs/R1-8K-Attention-Splits/precision-steps.csv",
+      "outputs/R1-8K-KV-F16-vs-Q8_0/speed-paired.csv",
+      "outputs/R1-8K-KV-F16-vs-Q8_0/memory-rounds.csv",
+      "outputs/R1-8K-KV-F16-vs-Q8_0/precision-steps.csv"
+    ]
+  },
+  {
+    "id": "04-ffn-weights",
+    "title": "宽加载与 Q3_K 权重压缩",
+    "conditions": {
+      "ffn_fixture": "64-token prefix, 16 forced tokens, M=1, F16 KV, n_ctx=256",
+      "wide": "original vs 4 × 4-byte vs 1 × 16-byte weight loads",
+      "q3k": "72 up/gate tensors across 36 layers; 327 other tensors unchanged",
+      "ggml_block": {
+        "weights": 256,
+        "q4_k_bytes": 144,
+        "q3_k_bytes": 110
+      },
+      "speed_rounds": 8,
+      "q3k_reference": "Q4_K up/gate for speed and precision"
+    },
+    "source": [
+      "outputs/R1-FFN-Wide/ffn-read.cuh",
+      "outputs/R1-FFN-Wide/run.cjs",
+      "outputs/R1-FFN-Q3K/fetch.py",
+      "outputs/R1-FFN-Q3K/make_model.py",
+      "outputs/R1-FFN-Q3K/measure.cpp",
+      "outputs/R1-FFN-Q3K/run.py"
+    ],
+    "data": [
+      "outputs/R1-FFN-Wide/trace-rounds.csv",
+      "outputs/R1-FFN-Q3K/speed-rounds.csv",
+      "outputs/R1-FFN-Q3K/results.json",
+      "outputs/R1-FFN-Q3K/operator-precision.csv",
+      "outputs/R1-FFN-Q3K/logits-precision.csv",
+      "configs/q3k-tensor-sha256.json"
+    ]
+  },
+  {
+    "id": "05-residual",
+    "title": "残差修正的拆分、融合与四个 warp 分工",
+    "conditions": {
+      "prefix": 64,
+      "decode_steps": 16,
+      "decode_batch": 1,
+      "kv": "F16",
+      "correction": "two largest absolute errors per 256 weights; each entry has uint8 index and FP16 delta",
+      "arms": {
+        "A": "plain Q3_K",
+        "B": "standalone residual",
+        "C": "fused residual at end of dot",
+        "D": "fused end-of-dot work shared by four warps",
+        "R": "only up/gate are BF16"
+      },
+      "precision_reference": "R; identical teacher-forced history",
+      "interleaved_rounds": 12,
+      "ncu": "layer 0, first decode token"
+    },
+    "source": [
+      "outputs/R1-FFN-Sparse-2/weights.py",
+      "outputs/R1-FFN-Sparse-2/residual.cuh",
+      "outputs/R1-FFN-Sparse-2/prepare.py",
+      "outputs/R1-FFN-Sparse-2/profile_layer0.py",
+      "outputs/R1-FFN-Warp4/warp4.cuh",
+      "outputs/R1-FFN-Warp4/bench.py"
+    ],
+    "data": [
+      "outputs/R1-FFN-Sparse-2/interleaved-rounds.csv",
+      "outputs/R1-FFN-Sparse-2/results.json",
+      "outputs/R1-FFN-Sparse-2/ncu-layer0-metrics.csv",
+      "outputs/R1-FFN-Warp4/interleaved-rounds.csv",
+      "outputs/R1-FFN-Warp4/layer0-rounds.csv"
+    ]
+  },
+  {
+    "id": "06-prefetch",
+    "title": "提前加载残差，让访存与点积重叠",
+    "conditions": {
+      "prefix": 64,
+      "decode_steps": 16,
+      "decode_batch": 1,
+      "kv": "F16",
+      "normal_timing": "12 paired rounds, CUDA Graph enabled",
+      "ncu": {
+        "layer": 0,
+        "decode_step": 1,
+        "round_orders": [
+          "DE",
+          "ED",
+          "ED",
+          "DE"
+        ],
+        "grid": [
+          6144,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          4,
+          1
+        ],
+        "app_replay": "strict",
+        "cache_control": "none",
+        "clock_control": "none",
+        "graphs": false
+      },
+      "precision": "compare B,D,E operator outputs on identical activation inputs and full logits on matched token history"
+    },
+    "source": [
+      "outputs/R1-FFN-Early/early.cuh",
+      "outputs/R1-FFN-Early/llama-cuda.patch",
+      "outputs/R1-FFN-Early/bench_early.py",
+      "outputs/R1-FFN-Early/profile_de.py",
+      "outputs/R1-FFN-Early/sass_schedule.py"
+    ],
+    "data": [
+      "outputs/R1-FFN-Early/interleaved-rounds.csv",
+      "outputs/R1-FFN-Early/trace-rounds.csv",
+      "outputs/R1-FFN-Early/sass-order.csv",
+      "outputs/R1-FFN-Early/ncu-rounds.csv",
+      "outputs/R1-FFN-Early/ncu-de-summary.json",
+      "outputs/R1-FFN-Early/results.json"
+    ]
+  }
+]

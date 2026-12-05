@@ -1,0 +1,850 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "gpu": "RTX 4070",
+  "prefix": 64,
+  "decode_steps": 16,
+  "decode_batch": 1,
+  "kv": "F16",
+  "input_sha256": "46c4643f498e5e3c6f579edd30621c2659804749fe61ac4785c34b94dce2df81",
+  "sidecar_sha256": "813c47d3919ea498a30ef82024cf88d9e384c380ef2ef9ce12d9d75630457f02",
+  "bin_sha256": "1b5822e74faa26bbe8d1b4a0944e04ccc8cb296721040a190af3b60647502cad",
+  "arms": {
+    "B": "Separate sparse kernel",
+    "C": "2 warps: up and gate together for each row",
+    "D": "4 warps: one output row/projection per warp; same 32-lane reduction"
+  },
+  "ffn_definition": "GPU kernels from FFN RMSNorm through down projection, summed over 36 layers; standalone sparse kernel included for B",
+  "timing": "Median of 16 decode wall times per round. Sustained tok/s calculated from the sum of all 16 times. Medians across balanced rounds.",
+  "speed": {
+    "arms": {
+      "B": {
+        "tpot_ms": 10.676925,
+        "tok_s": 92.41626744368142
+      },
+      "C": {
+        "tpot_ms": 11.011775,
+        "tok_s": 89.70269244667654
+      },
+      "D": {
+        "tpot_ms": 10.718250000000001,
+        "tok_s": 92.2043015705176
+      }
+    },
+    "paired": {
+      "C_vs_B": {
+        "tpot_ms": {
+          "delta": 0.33669999999999867,
+          "percent": 3.1523637683388506,
+          "delta_range": [
+            0.3298500000000004,
+            0.34224999999999994
+          ],
+          "new_lower": 0,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": -2.6949836435050827,
+          "percent": -2.9162885882771605,
+          "delta_range": [
+            -2.98478220880277,
+            -2.6657478433467503
+          ],
+          "new_lower": 6,
+          "rounds": 6
+        }
+      },
+      "D_vs_B": {
+        "tpot_ms": {
+          "delta": 0.04290000000000038,
+          "percent": 0.4019040838775023,
+          "delta_range": [
+            0.016899999999999693,
+            0.07129999999999903
+          ],
+          "new_lower": 0,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": -0.2207732224082406,
+          "percent": -0.2387373366370127,
+          "delta_range": [
+            -0.4896629357010198,
+            0.041575963122951975
+          ],
+          "new_lower": 5,
+          "rounds": 6
+        }
+      },
+      "D_vs_C": {
+        "tpot_ms": {
+          "delta": -0.2952249999999994,
+          "percent": -2.680658119291368,
+          "delta_range": [
+            -0.3129500000000007,
+            -0.2627000000000006
+          ],
+          "new_lower": 6,
+          "rounds": 6
+        },
+        "tok_s": {
+          "delta": 2.4874984475199042,
+          "percent": 2.77475716578931,
+          "delta_range": [
+            2.2021042507889206,
+            2.764319911967135
+          ],
+          "new_lower": 0,
+          "rounds": 6
+        }
+      }
+    }
+  },
+  "interleaved": {
+    "arms": {
+      "B": {
+        "tpot_ms": 10.686975,
+        "tok_s": 92.4731523841919
+      },
+      "C": {
+        "tpot_ms": 11.033475,
+        "tok_s": 89.68368574218358
+      },
+      "D": {
+        "tpot_ms": 10.72095,
+        "tok_s": 92.26612568400338
+      }
+    },
+    "paired": {
+      "C_vs_B": {
+        "tpot_ms": {
+          "delta": 0.34482499999999927,
+          "percent": 3.2263904310624314,
+          "delta_range": [
+            0.33470000000000155,
+            0.3559000000000019
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": -2.7556836838782672,
+          "percent": -2.9795389486855894,
+          "delta_range": [
+            -2.9167551104396665,
+            -2.4311384091754036
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        }
+      },
+      "D_vs_B": {
+        "tpot_ms": {
+          "delta": 0.03237500000000093,
+          "percent": 0.30285178110438515,
+          "delta_range": [
+            0.024399999999999977,
+            0.04415000000000191
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": -0.20911089074422762,
+          "percent": -0.22614285898768793,
+          "delta_range": [
+            -0.33461801209121234,
+            -0.06944054815821232
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        }
+      },
+      "D_vs_C": {
+        "tpot_ms": {
+          "delta": -0.3102000000000018,
+          "percent": -2.8115831292580715,
+          "delta_range": [
+            -0.3315000000000019,
+            -0.3017500000000002
+          ],
+          "new_lower": 12,
+          "rounds": 12
+        },
+        "tok_s": {
+          "delta": 2.5979248168340234,
+          "percent": 2.898540512897685,
+          "delta_range": [
+            2.315244602407006,
+            2.7676330643949143
+          ],
+          "new_lower": 0,
+          "rounds": 12
+        }
+      }
+    }
+  },
+  "trace": {
+    "arms": {
+      "B": {
+        "up_gate_ms": 3.625299,
+        "ffn_ms": 6.4969975,
+        "first_layer0_main_us": 94.21,
+        "first_layer0_total_us": 101.603
+      },
+      "C": {
+        "up_gate_ms": 4.0162045,
+        "ffn_ms": 6.857742,
+        "first_layer0_main_us": 111.171,
+        "first_layer0_total_us": 111.171
+      },
+      "D": {
+        "up_gate_ms": 3.7080195,
+        "ffn_ms": 6.5517055,
+        "first_layer0_main_us": 103.426,
+        "first_layer0_total_us": 103.426
+      }
+    },
+    "paired": {
+      "C_vs_B": {
+        "up_gate_ms": {
+          "delta": 0.3890859999999998,
+          "percent": 10.728453018633765,
+          "delta_range": [
+            0.3889385000000001,
+            0.3944964999999998
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": 0.35717799999999933,
+          "percent": 5.494569394286386,
+          "delta_range": [
+            0.35674450000000046,
+            0.36681649999999966
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": 16.961000000000013,
+          "percent": 18.00339666702051,
+          "delta_range": [
+            16.736000000000004,
+            18.433000000000007
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": 9.568000000000012,
+          "percent": 9.417044772300054,
+          "delta_range": [
+            9.408000000000001,
+            10.945000000000007
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      },
+      "D_vs_B": {
+        "up_gate_ms": {
+          "delta": 0.08272049999999975,
+          "percent": 2.281756622005515,
+          "delta_range": [
+            0.08084299999999978,
+            0.08427899999999999
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": 0.05489600000000028,
+          "percent": 0.8449441453532991,
+          "delta_range": [
+            0.0491419999999998,
+            0.05523999999999951
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": 9.216000000000008,
+          "percent": 9.782401019000119,
+          "delta_range": [
+            8.385000000000005,
+            9.856000000000009
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": 1.8230000000000075,
+          "percent": 1.7942383591035727,
+          "delta_range": [
+            1.0570000000000022,
+            2.368000000000009
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      },
+      "D_vs_C": {
+        "up_gate_ms": {
+          "delta": -0.30824300000000004,
+          "percent": -7.674982685767128,
+          "delta_range": [
+            -0.3102174999999998,
+            -0.3062180000000003
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "ffn_ms": {
+          "delta": -0.30803599999999953,
+          "percent": -4.491799195711932,
+          "delta_range": [
+            -0.31157650000000015,
+            -0.3018485000000002
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "first_layer0_main_us": {
+          "delta": -8.350999999999999,
+          "percent": -7.518411149323878,
+          "delta_range": [
+            -8.576999999999998,
+            -7.7450000000000045
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "first_layer0_total_us": {
+          "delta": -8.350999999999999,
+          "percent": -7.518411149323878,
+          "delta_range": [
+            -8.576999999999998,
+            -7.7450000000000045
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        }
+      }
+    }
+  },
+  "precision": {
+    "arms": {
+      "B": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      },
+      "C": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      },
+      "D": {
+        "relative_l2": 0.09587085421389074,
+        "mean_kl": 0.1454926607132756,
+        "top1_agree": 11,
+        "target_nll": 3.92306828280421
+      }
+    },
+    "pairwise": {
+      "C_vs_B": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      },
+      "D_vs_B": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      },
+      "D_vs_C": {
+        "operator": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        },
+        "logits": {
+          "different_float32_bits": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "operator_values": 7077888,
+    "logit_values": 2582912,
+    "reproduces_previous": {
+      "B": {
+        "operator": true,
+        "logits": true
+      },
+      "C": {
+        "operator": true,
+        "logits": true
+      },
+      "R": {
+        "operator": true,
+        "logits": true
+      }
+    }
+  },
+  "pre_gpu": {
+    "speed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "trace": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "interleaved": [
+      0,
+      0
+    ],
+    "ncu": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "ncu": {
+    "arms": {
+      "B": {
+        "barrier_pct": 7.49,
+        "barrier_per_issue": 1.02,
+        "barrier_warp_cycles": 16244171.0,
+        "duration_us": 95.008,
+        "eligible": 0.46,
+        "dram_pct": 93.28,
+        "long_scoreboard_pct": 64.58,
+        "registers": 94.0,
+        "allocated_regs": 96.0,
+        "achieved_occ": 37.84,
+        "warp_inst": 15802368.0
+      },
+      "C": {
+        "barrier_pct": 15.95,
+        "barrier_per_issue": 2.56,
+        "barrier_warp_cycles": 41653583.0,
+        "duration_us": 112.96,
+        "eligible": 0.38,
+        "dram_pct": 82.63,
+        "long_scoreboard_pct": 57.09,
+        "registers": 92.0,
+        "allocated_regs": 96.0,
+        "achieved_occ": 38.31,
+        "warp_inst": 16214016.0
+      },
+      "D": {
+        "barrier_pct": 5.41,
+        "barrier_per_issue": 0.79,
+        "barrier_warp_cycles": 13000520.0,
+        "duration_us": 104.48,
+        "eligible": 0.43,
+        "dram_pct": 89.31,
+        "long_scoreboard_pct": 65.7,
+        "registers": 92.0,
+        "allocated_regs": 96.0,
+        "achieved_occ": 38.01,
+        "warp_inst": 16386048.0
+      }
+    },
+    "paired": {
+      "C_vs_B": {
+        "barrier_pct": {
+          "delta": 8.44,
+          "percent": 114.05405405405405,
+          "delta_range": [
+            8.309999999999999,
+            8.569999999999999
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "barrier_per_issue": {
+          "delta": 1.53,
+          "percent": 151.4851485148515,
+          "delta_range": [
+            1.52,
+            1.5499999999999998
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "barrier_warp_cycles": {
+          "delta": 25286718.0,
+          "percent": 157.22147963106275,
+          "delta_range": [
+            25099524.0,
+            25539326.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "duration_us": {
+          "delta": 17.919999999999987,
+          "percent": 18.855218855218837,
+          "delta_range": [
+            17.888000000000005,
+            18.11200000000001
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "eligible": {
+          "delta": -0.08000000000000002,
+          "percent": -17.391304347826086,
+          "delta_range": [
+            -0.08000000000000002,
+            -0.07
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "dram_pct": {
+          "delta": -10.650000000000006,
+          "percent": -11.41723842195541,
+          "delta_range": [
+            -10.800000000000011,
+            -10.530000000000001
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "long_scoreboard_pct": {
+          "delta": -7.539999999999999,
+          "percent": -11.675441313100032,
+          "delta_range": [
+            -7.590000000000003,
+            -6.739999999999995
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "registers": {
+          "delta": -2.0,
+          "percent": -2.127659574468088,
+          "delta_range": [
+            -2.0,
+            -2.0
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "allocated_regs": {
+          "delta": 0.0,
+          "percent": 0.0,
+          "delta_range": [
+            0.0,
+            0.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "achieved_occ": {
+          "delta": 0.46000000000000085,
+          "percent": 1.2159661644197683,
+          "delta_range": [
+            0.45000000000000284,
+            0.5899999999999963
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "warp_inst": {
+          "delta": 411648.0,
+          "percent": 2.6049766718506895,
+          "delta_range": [
+            411648.0,
+            411648.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      },
+      "D_vs_B": {
+        "barrier_pct": {
+          "delta": -2.12,
+          "percent": -28.648648648648646,
+          "delta_range": [
+            -2.2299999999999995,
+            -2.08
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "barrier_per_issue": {
+          "delta": -0.22999999999999998,
+          "percent": -22.77227722772277,
+          "delta_range": [
+            -0.24,
+            -0.22999999999999998
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "barrier_warp_cycles": {
+          "delta": -3290918.0,
+          "percent": -20.25840309014242,
+          "delta_range": [
+            -3353588.0,
+            -3243651.0
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "duration_us": {
+          "delta": 9.600000000000009,
+          "percent": 10.118043844856661,
+          "delta_range": [
+            9.439999999999998,
+            10.335999999999999
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "eligible": {
+          "delta": -0.030000000000000027,
+          "percent": -6.521739130434789,
+          "delta_range": [
+            -0.030000000000000027,
+            -0.030000000000000027
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "dram_pct": {
+          "delta": -4.010000000000005,
+          "percent": -4.293361884368318,
+          "delta_range": [
+            -4.570000000000007,
+            -3.969999999999999
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "long_scoreboard_pct": {
+          "delta": 1.029999999999987,
+          "percent": 1.5924551638837103,
+          "delta_range": [
+            0.6000000000000085,
+            1.2600000000000051
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "registers": {
+          "delta": -2.0,
+          "percent": -2.127659574468088,
+          "delta_range": [
+            -2.0,
+            -2.0
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "allocated_regs": {
+          "delta": 0.0,
+          "percent": 0.0,
+          "delta_range": [
+            0.0,
+            0.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "achieved_occ": {
+          "delta": 0.1699999999999946,
+          "percent": 0.44926004228329486,
+          "delta_range": [
+            0.11999999999999744,
+            0.19000000000000483
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "warp_inst": {
+          "delta": 583680.0,
+          "percent": 3.6936236391913013,
+          "delta_range": [
+            583680.0,
+            583680.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      },
+      "D_vs_C": {
+        "barrier_pct": {
+          "delta": -10.559999999999999,
+          "percent": -66.31382316313822,
+          "delta_range": [
+            -10.649999999999999,
+            -10.54
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "barrier_per_issue": {
+          "delta": -1.76,
+          "percent": -69.26070038910505,
+          "delta_range": [
+            -1.7799999999999998,
+            -1.76
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "barrier_warp_cycles": {
+          "delta": -28577636.0,
+          "percent": -68.88599343420204,
+          "delta_range": [
+            -28782977.0,
+            -28453112.0
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "duration_us": {
+          "delta": -8.47999999999999,
+          "percent": -7.5070821529744975,
+          "delta_range": [
+            -8.512,
+            -7.552000000000007
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "eligible": {
+          "delta": 0.04999999999999999,
+          "percent": 13.157894736842103,
+          "delta_range": [
+            0.03999999999999998,
+            0.04999999999999999
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "dram_pct": {
+          "delta": 6.680000000000007,
+          "percent": 8.084230908870872,
+          "delta_range": [
+            5.959999999999994,
+            6.790000000000006
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "long_scoreboard_pct": {
+          "delta": 8.140000000000008,
+          "percent": 14.270687237026669,
+          "delta_range": [
+            8.0,
+            8.61999999999999
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "registers": {
+          "delta": 0.0,
+          "percent": 0.0,
+          "delta_range": [
+            0.0,
+            0.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "allocated_regs": {
+          "delta": 0.0,
+          "percent": 0.0,
+          "delta_range": [
+            0.0,
+            0.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        },
+        "achieved_occ": {
+          "delta": -0.3300000000000054,
+          "percent": -0.8613938919342368,
+          "delta_range": [
+            -0.4200000000000017,
+            -0.269999999999996
+          ],
+          "new_lower": 3,
+          "rounds": 3
+        },
+        "warp_inst": {
+          "delta": 172032.0,
+          "percent": 1.0610079575596787,
+          "delta_range": [
+            172032.0,
+            172032.0
+          ],
+          "new_lower": 0,
+          "rounds": 3
+        }
+      }
+    },
+    "sass": {
+      "B": {
+        "block_barriers": 1,
+        "static_shuffle_after_last_call_before_barrier": 0
+      },
+      "C": {
+        "block_barriers": 1,
+        "static_shuffle_after_last_call_before_barrier": 10
+      },
+      "D": {
+        "block_barriers": 1,
+        "static_shuffle_after_last_call_before_barrier": 5
+      }
+    }
+  },
+  "ncu_protocol": "First matching Q3_K up/gate at layer 0 after 64-token prefill on the first timed decode; strict grid-matched application replay, no cache flush or clock lock, CUDA graphs disabled, 3 rotated rounds."
+}

@@ -1,0 +1,18 @@
+{
+  "output_values_per_arm": 6912,
+  "checked_weight_blocks": 13824,
+  "cpu_vs_cuda": {
+    "A": {
+      "relative_l2": 5.015260288757339e-06,
+      "max_abs": 7.796245768261663e-05
+    },
+    "B": {
+      "relative_l2": 5.1471629977834826e-06,
+      "max_abs": 8.748275809777363e-05
+    },
+    "C": {
+      "relative_l2": 5.1471629977834826e-06,
+      "max_abs": 8.748275809777363e-05
+    }
+  }
+}

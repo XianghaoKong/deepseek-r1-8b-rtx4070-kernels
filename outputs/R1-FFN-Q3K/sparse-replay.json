@@ -1,0 +1,21 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "reference_weights": "official BF16",
+  "input": "same saved FP32 FFN inputs from Q4_K baseline",
+  "accumulation": "FP64 CPU",
+  "seed": 4070,
+  "layers": 36,
+  "decode_positions": 16,
+  "sampled_rows_per_layer": 384,
+  "total_rows_per_layer": 12288,
+  "swiGLU_outputs": 221184,
+  "block_weights": 256,
+  "packed_bytes_baseline": 110,
+  "packed_bytes_corrected": 116,
+  "output_relative_l2_q3": 0.14947433587637773,
+  "output_relative_l2_corrected": 0.1468127361263977,
+  "output_error_relative_reduction": 0.017806399569363363,
+  "layers_with_lower_output_error": 36,
+  "weight_relative_l2_q3": 0.15318242320278927,
+  "weight_relative_l2_corrected": 0.1492916150191559
+}

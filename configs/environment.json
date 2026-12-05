@@ -1,0 +1,50 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "baseline_gguf": "Q4_K_M",
+  "ollama_tag": "deepseek-r1:8b",
+  "ollama_model_sha256": "e6a7edc1a4d7d9b2de136a221a57336b76316cfe53a252aeba814496c5ae439d",
+  "gpu": "NVIDIA GeForce RTX 4070 12 GB",
+  "cuda_architecture": "sm_89",
+  "nvidia_driver": "621.14",
+  "cuda_toolkit": "13.5",
+  "nsight_systems": "2026.6.1",
+  "nsight_compute": "2026.4.0",
+  "platform": "Windows x64",
+  "compiler": "MSVC 14.44.35207",
+  "build_type": "Release",
+  "generator": "Ninja",
+  "cuda_graphs": "enabled for normal timing; disabled for per-kernel counter captures unless a stage specifies otherwise",
+  "llama_cpp": {
+    "url": "https://github.com/ggml-org/llama.cpp.git",
+    "tag": "b12734",
+    "commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c"
+  },
+  "flashinfer": {
+    "url": "https://github.com/flashinfer-ai/flashinfer.git",
+    "tag": "v0.7.6",
+    "commit": "ebf047a43bf84a2d0a635d25c697b51f4addded9"
+  },
+  "weight_reference": {
+    "repository": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "commit": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+    "projection_dtype": "BF16"
+  },
+  "cmake_flags": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DGGML_CUDA=ON",
+    "-DCMAKE_CUDA_ARCHITECTURES=89",
+    "-DLLAMA_BUILD_SERVER=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DLLAMA_BUILD_TOOLS=ON"
+  ],
+  "context_corpus": "llama.cpp/tools/server/README.md",
+  "context_corpus_sha256_crlf": "836badc97b0453be95d2b9a34435cb7c644f3cf94f45822284e658e8dd8fab33",
+  "ffn_fixture": "fixtures/ffn-64-plus-16.tokens",
+  "ffn_fixture_sha256": "46c4643f498e5e3c6f579edd30621c2659804749fe61ac4785c34b94dce2df81",
+  "residual_sidecar_sha256": "813c47d3919ea498a30ef82024cf88d9e384c380ef2ef9ce12d9d75630457f02",
+  "sass_tools": {
+    "cuda_cuobjdump": "a1e4fed1a7499778ae2f856e63cc6252baac4d4f7f875cb358bcb776f3274240",
+    "cuda_nvdisasm": "8cc7edd8219882d46eabbd6a686fdf7487fbb9faab4b79398051699ff88fa137"
+  }
+}
